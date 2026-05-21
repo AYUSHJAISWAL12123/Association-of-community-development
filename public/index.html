@@ -3,10 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Association of Community Development — empowering communities through education, healthcare, and sustainable development across India.">
 <title>Association of Community Development</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./css/animations.css">
 <link rel="stylesheet" href="./css/index.css">
-<!-- 1. Link the volunteer modal CSS -->
 <link rel="stylesheet" href="./css/volunteer-modal.css">
 </head>
 <body>
@@ -15,7 +18,7 @@
      NAVIGATION
 =========================== -->
 <div class="rainbow-bar"></div>
-<nav>
+<nav id="mainNav">
   <div class="logo">
     <img id="ngo-logo" src="./images/Screenshot 2026-04-29 162627.png" alt="ACD Logo" />
     <div class="logo-text">
@@ -23,12 +26,18 @@
       <span class="bottom">of Community Development</span>
     </div>
   </div>
-  <div class="nav-links">
-    <a href="./about.html">About</a>
-    <a href="#">Causes</a>
-    <a href="./gallery.html">Gallery</a>
-    <a href="#">Stories</a>
-    <a href="/donate" class="nav-cta">Donate Now</a>
+
+  <!-- Hamburger for mobile -->
+  <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+
+  <div class="nav-links" id="navLinks">
+    <a href="./about.html" class="animated-underline">About</a>
+    <a href="#causes" class="animated-underline">Causes</a>
+    <a href="./gallery.html" class="animated-underline">Gallery</a>
+    <a href="#stories" class="animated-underline">Stories</a>
+    <a href="/donate" class="nav-cta btn-shine">Donate Now</a>
   </div>
 </nav>
 
@@ -36,27 +45,32 @@
      HERO
 =========================== -->
 <section class="hero">
-  <div style="position:relative;z-index:2;">
-    <span class="hero-tag">🌍 Empowering Communities Since 2025</span>
-    <h1>
+  <div class="particle-canvas" id="heroParticles"></div>
+  <div class="hero-content-left" style="position:relative;z-index:2;">
+    <span class="hero-tag hero-animate-1">🌍 Empowering Communities Since 2025</span>
+    <h1 class="hero-animate-2">
       <span class="teal">Together</span> we build<br>
       <span class="coral">stronger</span><br>communities.
     </h1>
-    <p>We connect people, resources, and purpose to create lasting change — lifting lives through education, health, and sustainable development.</p>
-    <div class="hero-btns">
-      <button class="btn-primary">Explore Our Work</button>
-      <button class="btn-outline" data-volunteer-open>Become a Volunteer</button>
+    <p class="hero-animate-3">We connect people, resources, and purpose to create lasting change — lifting lives through education, health, and sustainable development.</p>
+    <div class="hero-btns hero-animate-3">
+      <a href="#causes" class="btn-primary btn-magnetic btn-shine">Explore Our Work</a>
+      <button class="btn-outline btn-magnetic" data-volunteer-open>Become a Volunteer</button>
+    </div>
+    <div class="scroll-indicator hero-animate-3">
+      <span>Scroll to explore</span>
+      <div class="scroll-arrow">↓</div>
     </div>
   </div>
   <div class="hero-visual" style="position:relative;z-index:2;">
     <div class="hero-logo-bg">
-      <img src="./images/close-up-people-volunteer-teamwork-putting-finger-star-shapehands-togetherstack-handsunity-teamwork-world-environment-day.jpg" alt="ACD Logo" />
+      <img src="./images/close-up-people-volunteer-teamwork-putting-finger-star-shapehands-togetherstack-handsunity-teamwork-world-environment-day.jpg" alt="Volunteers joining hands together" />
     </div>
-    <div class="floating-badge">
+    <div class="floating-badge float">
       <div class="num">2.4k+</div>
       <div class="lbl">Lives touched in India</div>
     </div>
-    <div class="floating-badge2">
+    <div class="floating-badge2 float float-delay-1">
       <div class="dot-multi">
         <span style="background:#2B8FBF;"></span>
         <span style="background:#C94F3A;"></span>
@@ -75,17 +89,29 @@
      STATS BAR
 =========================== -->
 <div class="stats-bar">
-  <div class="stat-item"><div class="n">20+</div><div class="l">Districts</div></div>
-  <div class="stat-item"><div class="n">400</div><div class="l">Volunteers</div></div>
-  <div class="stat-item"><div class="n">10 Lakhs</div><div class="l">Raised This Year</div></div>
-  <div class="stat-item"><div class="n">73%</div><div class="l">Impact Rating</div></div>
+  <div class="stat-item reveal reveal-up stagger-1">
+    <div class="n counter-number" data-count="20" data-count-suffix="+">0</div>
+    <div class="l">Districts</div>
+  </div>
+  <div class="stat-item reveal reveal-up stagger-2">
+    <div class="n counter-number" data-count="400">0</div>
+    <div class="l">Volunteers</div>
+  </div>
+  <div class="stat-item reveal reveal-up stagger-3">
+    <div class="n counter-number" data-count="10" data-count-suffix=" Lakhs">0</div>
+    <div class="l">Raised This Year</div>
+  </div>
+  <div class="stat-item reveal reveal-up stagger-4">
+    <div class="n counter-number" data-count="73" data-count-suffix="%">0</div>
+    <div class="l">Impact Rating</div>
+  </div>
 </div>
 
 <!-- ===========================
      CAUSES
 =========================== -->
-<section class="section causes">
-  <div class="causes-header">
+<section class="section causes" id="causes">
+  <div class="causes-header reveal reveal-up">
     <div>
       <span class="section-tag tag-coral">Active Campaigns</span>
       <h2>Causes that need<br>your support</h2>
@@ -93,7 +119,7 @@
     <p class="sub">Every donation goes directly to the people and programs that need it most — no overhead, all heart.</p>
   </div>
   <div class="causes-grid">
-    <div class="cause-card">
+    <div class="cause-card card-tilt reveal reveal-up stagger-1">
       <div class="cause-img coral-g">
         <div class="c-icon">🌳</div>
         <span class="cause-badge">Environment</span>
@@ -105,7 +131,7 @@
         <div class="cause-meta"><span><strong>₹18.4L</strong> raised</span><span>74% of goal</span></div>
       </div>
     </div>
-    <div class="cause-card">
+    <div class="cause-card card-tilt reveal reveal-up stagger-2">
       <div class="cause-img teal-g">
         <div class="c-icon">📚</div>
         <span class="cause-badge">Education</span>
@@ -117,7 +143,7 @@
         <div class="cause-meta"><span><strong>₹9.6L</strong> raised</span><span>58% of goal</span></div>
       </div>
     </div>
-    <div class="cause-card">
+    <div class="cause-card card-tilt reveal reveal-up stagger-3">
       <div class="cause-img purple-g">
         <div class="c-icon">💧</div>
         <span class="cause-badge">Clean Water</span>
@@ -133,33 +159,87 @@
 </section>
 
 <!-- ===========================
+     IMPACT STORIES (NEW)
+=========================== -->
+<section class="section impact-stories" id="stories">
+  <div class="impact-header reveal reveal-up">
+    <span class="section-tag tag-green">Impact Stories</span>
+    <h2>Lives we've<br>changed</h2>
+  </div>
+  <div class="stories-ticker">
+    <div class="marquee-track">
+      <div class="story-card glass-card">
+        <div class="story-emoji">📖</div>
+        <p>"Thanks to ACD, my daughter now goes to school every day. She dreams of becoming a doctor."</p>
+        <div class="story-author">— Sunita Devi, Lucknow</div>
+      </div>
+      <div class="story-card glass-card">
+        <div class="story-emoji">💧</div>
+        <p>"Clean water changed everything for our village. No more walking 3km to the river."</p>
+        <div class="story-author">— Ramesh Kumar, Barabanki</div>
+      </div>
+      <div class="story-card glass-card">
+        <div class="story-emoji">🌳</div>
+        <p>"We planted 500 trees together. Now our children play in their shade."</p>
+        <div class="story-author">— Priya Sharma, Nagpur</div>
+      </div>
+      <div class="story-card glass-card">
+        <div class="story-emoji">🍚</div>
+        <p>"The mid-day meal program ensured no child in our school goes hungry anymore."</p>
+        <div class="story-author">— Vikash Singh, Gorakhpur</div>
+      </div>
+      <div class="story-card glass-card">
+        <div class="story-emoji">📖</div>
+        <p>"Thanks to ACD, my daughter now goes to school every day. She dreams of becoming a doctor."</p>
+        <div class="story-author">— Sunita Devi, Lucknow</div>
+      </div>
+      <div class="story-card glass-card">
+        <div class="story-emoji">💧</div>
+        <p>"Clean water changed everything for our village. No more walking 3km to the river."</p>
+        <div class="story-author">— Ramesh Kumar, Barabanki</div>
+      </div>
+      <div class="story-card glass-card">
+        <div class="story-emoji">🌳</div>
+        <p>"We planted 500 trees together. Now our children play in their shade."</p>
+        <div class="story-author">— Priya Sharma, Nagpur</div>
+      </div>
+      <div class="story-card glass-card">
+        <div class="story-emoji">🍚</div>
+        <p>"The mid-day meal program ensured no child in our school goes hungry anymore."</p>
+        <div class="story-author">— Vikash Singh, Gorakhpur</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===========================
      MISSION
 =========================== -->
 <section class="section mission">
   <div class="mission-grid">
-    <div class="mission-img-wrap">
+    <div class="mission-img-wrap reveal reveal-left">
       <img src="./images/Screenshot 2026-04-29 162627.png" alt="ACD Logo" />
     </div>
     <div>
-      <span class="section-tag tag-teal">Our Mission</span>
-      <h2>Why we do<br>what we do</h2>
-      <p class="sub">Every person deserves dignity, opportunity, and a healthy community. ACD was founded on that belief — and we've never looked back.</p>
+      <span class="section-tag tag-teal reveal reveal-right">Our Mission</span>
+      <h2 class="reveal reveal-right">Why we do<br>what we do</h2>
+      <p class="sub reveal reveal-right">Every person deserves dignity, opportunity, and a healthy community. ACD was founded on that belief — and we've never looked back.</p>
       <div class="mission-features">
-        <div class="feature">
+        <div class="feature reveal reveal-right stagger-1">
           <div class="f-dot d1">🤝</div>
           <div class="f-body">
             <h4>Community-first approach</h4>
             <p>We work with local leaders and communities — not around them — to drive lasting change.</p>
           </div>
         </div>
-        <div class="feature">
+        <div class="feature reveal reveal-right stagger-2">
           <div class="f-dot d2">📊</div>
           <div class="f-body">
             <h4>Radical transparency</h4>
             <p>Every rupee is tracked and reported. You'll always know exactly how your donation is used.</p>
           </div>
         </div>
-        <div class="feature">
+        <div class="feature reveal reveal-right stagger-3">
           <div class="f-dot d3">🌍</div>
           <div class="f-body">
             <h4>Global reach, local impact</h4>
@@ -167,7 +247,7 @@
           </div>
         </div>
       </div>
-      <button class="btn-primary" style="margin-top:32px;" data-volunteer-open>Join Our Team →</button>
+      <button class="btn-primary btn-magnetic btn-shine reveal reveal-right" style="margin-top:32px;" data-volunteer-open>Join Our Team →</button>
     </div>
   </div>
 </section>
@@ -176,28 +256,28 @@
      TEAM
 =========================== -->
 <section class="section volunteers">
-  <span class="section-tag">Our People</span>
-  <h2 style="margin-top:8px;">The humans behind<br>the mission</h2>
+  <span class="section-tag reveal reveal-up">Our People</span>
+  <h2 style="margin-top:8px;" class="reveal reveal-up">The humans behind<br>the mission</h2>
   <div class="volunteer-grid">
-    <div class="v-card">
+    <div class="v-card card-tilt reveal reveal-up stagger-1">
       <div class="v-avatar va-teal">A</div>
       <div class="v-name">Ashish Singh</div>
       <div class="v-role">Field Coordinator, Lucknow</div>
       <p class="v-quote">"Working with ACD gave me a purpose I never knew I was searching for."</p>
     </div>
-    <div class="v-card">
+    <div class="v-card card-tilt reveal reveal-up stagger-2">
       <div class="v-avatar va-coral">R</div>
       <div class="v-name">Ravi Nair</div>
       <div class="v-role">Water Engineer, Lucknow</div>
       <p class="v-quote">"The day we switched on the first clean-water pump — I'll never forget those faces."</p>
     </div>
-    <div class="v-card">
-      <div class="v-avatar va-purple">P</div>
+    <div class="v-card card-tilt reveal reveal-up stagger-3">
+      <div class="v-avatar va-purple">A</div>
       <div class="v-name">Ayush Jaiwal</div>
       <div class="v-role">Education Lead, Nagpur</div>
       <p class="v-quote">"Each classroom we build is a promise to the next generation."</p>
     </div>
-    <div class="v-card">
+    <div class="v-card card-tilt reveal reveal-up stagger-4">
       <div class="v-avatar va-green">S</div>
       <div class="v-name">Samuel Osei</div>
       <div class="v-role">Forest Ranger, Lucknow</div>
@@ -210,11 +290,11 @@
      DONATE
 =========================== -->
 <div class="donate-section" id="donate">
-  <div>
+  <div class="reveal reveal-left">
     <h2>Make a difference<br>today.</h2>
     <p>Your generosity — no matter the size — directly funds clean water, education, and community development for those who need it most.</p>
   </div>
-  <div class="donate-card">
+  <div class="donate-card reveal reveal-right">
     <h3>Choose an amount to donate</h3>
     <div class="amount-grid" id="homeAmountGrid">
       <button class="amount-btn" data-amount="500">₹500</button>
@@ -225,7 +305,7 @@
       <button class="amount-btn" data-amount="25000">₹25,000</button>
     </div>
     <input class="custom-input" id="homeCustomAmount" type="number" min="1" placeholder="Or enter a custom amount (₹)" />
-    <button class="donate-btn" id="homeDonateBtn">🔒 Donate Securely →</button>
+    <button class="donate-btn btn-magnetic btn-glow" id="homeDonateBtn">🔒 Donate Securely →</button>
   </div>
 </div>
 
@@ -269,21 +349,22 @@
 <!-- ===========================
      FOOTER
 =========================== -->
+<div class="footer-wave"></div>
 <footer>
   <div>
     <div class="footer-brand-name">Association</div>
     <div class="footer-brand-sub">of Community Development</div>
     <p class="footer-desc">A registered non-profit working at the heart of communities across 48 countries since 2003.</p>
     <div class="social-row">
-      <a class="s-btn" href="#">tw</a>
-      <a class="s-btn" href="#">ig</a>
-      <a class="s-btn" href="#">fb</a>
-      <a class="s-btn" href="#">li</a>
+      <a class="s-btn" href="#" aria-label="Twitter">tw</a>
+      <a class="s-btn" href="#" aria-label="Instagram">ig</a>
+      <a class="s-btn" href="#" aria-label="Facebook">fb</a>
+      <a class="s-btn" href="#" aria-label="LinkedIn">li</a>
     </div>
   </div>
   <div class="footer-col">
     <h4>Organisation</h4>
-    <a href="#">About Us</a>
+    <a href="./about.html">About Us</a>
     <a href="#">Our Team</a>
     <a href="#">Financials</a>
     <a href="#">Press</a>
@@ -427,7 +508,8 @@
   </div>
 </div>
 
-<!-- Load the volunteer modal script (must be at bottom of body) -->
+<!-- Load scripts at bottom -->
+<script src="./js/animations.js"></script>
 <script src="./js/volunteer-modal.js"></script>
 </body>
 </html>

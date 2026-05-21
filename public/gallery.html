@@ -3,16 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Browse moments from ACD's community visits, relief work, learning circles, and volunteer action across India." />
   <title>Gallery | Association of Community Development</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/animations.css" />
   <link rel="stylesheet" href="./css/gallery.css" />
 </head>
 <body>
   <div class="rainbow-bar"></div>
 
-  <nav>
+  <nav id="mainNav">
     <a class="logo" href="./index.html">
       <img src="./images/Screenshot 2026-04-29 162627.png" alt="ACD Logo" />
       <span class="logo-text">
@@ -20,22 +22,28 @@
         <span class="bottom">of Community Development</span>
       </span>
     </a>
-    <div class="nav-links">
-      <a href="./index.html">Home</a>
-      <a href="#footer">Contact</a>
-      <a href="#footer" class="nav-cta">Donate Now</a>
+
+    <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <div class="nav-links" id="navLinks">
+      <a href="./index.html" class="animated-underline">Home</a>
+      <a href="#footer" class="animated-underline">Contact</a>
+      <a href="/donate" class="nav-cta btn-shine">Donate Now</a>
     </div>
   </nav>
 
   <main>
     <section class="page-hero">
-      <span class="section-tag tag-teal">Photo Gallery</span>
-      <h1>Moments from the field</h1>
-      <p>Snapshots of ACD's community visits, relief work, learning circles, rural sports activities, and volunteer action.</p>
+      <div class="particle-canvas" id="galleryParticles"></div>
+      <span class="section-tag tag-teal hero-animate-1">Photo Gallery</span>
+      <h1 class="hero-animate-2">Moments from the field</h1>
+      <p class="hero-animate-3">Snapshots of ACD's community visits, relief work, learning circles, rural sports activities, and volunteer action.</p>
     </section>
 
     <section class="gallery-section" id="gallery">
-      <div class="gallery-toolbar">
+      <div class="gallery-toolbar reveal reveal-up">
         <div>
           <span class="eyebrow">Browse by category</span>
           <h2>Our recent activities</h2>
@@ -50,37 +58,37 @@
       </div>
 
       <div class="gallery-grid" id="galleryGrid">
-        <button class="gallery-card" type="button" data-category="relief" data-title="Emergency relief visit" data-label="Relief" data-text="Field documentation from a vulnerable settlement where children and families need urgent support." data-image="./images/WhatsApp Image 2026-04-29 at 2.08.02 PM.jpeg">
+        <button class="gallery-card reveal reveal-scale stagger-1" type="button" data-category="relief" data-title="Emergency relief visit" data-label="Relief" data-text="Field documentation from a vulnerable settlement where children and families need urgent support." data-image="./images/WhatsApp Image 2026-04-29 at 2.08.02 PM.jpeg">
           <img src="./images/WhatsApp Image 2026-04-29 at 2.08.02 PM.jpeg" alt="Children in a vulnerable settlement during a field visit" loading="lazy" />
           <span class="card-category">Relief</span>
           <span class="card-title">Emergency relief visit</span>
         </button>
 
-        <button class="gallery-card" type="button" data-category="relief" data-title="Fire response documentation" data-label="Relief" data-text="A record of crisis conditions that highlights the importance of fast community response." data-image="./images/Screenshot 2026-04-30 180947.png">
+        <button class="gallery-card reveal reveal-scale stagger-2" type="button" data-category="relief" data-title="Fire response documentation" data-label="Relief" data-text="A record of crisis conditions that highlights the importance of fast community response." data-image="./images/Screenshot 2026-04-30 180947.png">
           <img src="./images/Screenshot 2026-04-30 180947.png" alt="Fire response scene documented by ACD" loading="lazy" />
           <span class="card-category">Relief</span>
           <span class="card-title">Fire response documentation</span>
         </button>
 
-        <button class="gallery-card" type="button" data-category="sports" data-title="Rural sports empowerment" data-label="Sports" data-text="Youth gathering around play and confidence-building activities in a rural sports space." data-image="./images/Screenshot 2026-04-30 180919.png">
+        <button class="gallery-card reveal reveal-scale stagger-3" type="button" data-category="sports" data-title="Rural sports empowerment" data-label="Sports" data-text="Youth gathering around play and confidence-building activities in a rural sports space." data-image="./images/Screenshot 2026-04-30 180919.png">
           <img src="./images/Screenshot 2026-04-30 180919.png" alt="Rural sports empowerment activity" loading="lazy" />
           <span class="card-category">Sports</span>
           <span class="card-title">Rural sports empowerment</span>
         </button>
 
-        <button class="gallery-card" type="button" data-category="education" data-title="Leadership among children" data-label="Education" data-text="Children learning together through group participation, peer leadership, and open-air classes." data-image="./images/Screenshot 2026-04-30 180847.png">
+        <button class="gallery-card reveal reveal-scale stagger-4" type="button" data-category="education" data-title="Leadership among children" data-label="Education" data-text="Children learning together through group participation, peer leadership, and open-air classes." data-image="./images/Screenshot 2026-04-30 180847.png">
           <img src="./images/Screenshot 2026-04-30 180847.png" alt="Children sitting together in an outdoor learning circle" loading="lazy" />
           <span class="card-category">Education</span>
           <span class="card-title">Leadership among children</span>
         </button>
 
-        <button class="gallery-card" type="button" data-category="volunteer" data-title="Volunteer unity" data-label="Volunteer" data-text="Volunteers joining hands as a symbol of shared commitment to community development." data-image="./images/Screenshot 2026-04-30 180919.png">
+        <button class="gallery-card reveal reveal-scale stagger-5" type="button" data-category="volunteer" data-title="Volunteer unity" data-label="Volunteer" data-text="Volunteers joining hands as a symbol of shared commitment to community development." data-image="./images/Screenshot 2026-04-30 180919.png">
           <img src="./images/Screenshot 2026-04-30 180919.png" alt="Volunteers placing hands together" loading="lazy" />
           <span class="card-category">Volunteer</span>
           <span class="card-title">Volunteer unity</span>
         </button>
 
-        <button class="gallery-card" type="button" data-category="volunteer" data-title="Association identity" data-label="ACD" data-text="The Association of Community Development identity behind each field activity and initiative." data-image="./images/close-up-people-volunteer-teamwork-putting-finger-star-shapehands-togetherstack-handsunity-teamwork-world-environment-day.jpg">
+        <button class="gallery-card reveal reveal-scale stagger-6" type="button" data-category="volunteer" data-title="Association identity" data-label="ACD" data-text="The Association of Community Development identity behind each field activity and initiative." data-image="./images/close-up-people-volunteer-teamwork-putting-finger-star-shapehands-togetherstack-handsunity-teamwork-world-environment-day.jpg">
           <img src="./images/close-up-people-volunteer-teamwork-putting-finger-star-shapehands-togetherstack-handsunity-teamwork-world-environment-day.jpg" alt="Association of Community Development identity graphic" loading="lazy" />
           <span class="card-category">ACD</span>
           <span class="card-title">Association identity</span>
@@ -131,15 +139,15 @@
       <div class="footer-brand-sub">of Community Development</div>
       <p class="footer-desc">A registered non-profit working at the heart of communities across 48 countries since 2003.</p>
       <div class="social-row">
-        <a class="s-btn" href="#">tw</a>
-        <a class="s-btn" href="#">ig</a>
-        <a class="s-btn" href="#">fb</a>
-        <a class="s-btn" href="#">li</a>
+        <a class="s-btn" href="#" aria-label="Twitter">tw</a>
+        <a class="s-btn" href="#" aria-label="Instagram">ig</a>
+        <a class="s-btn" href="#" aria-label="Facebook">fb</a>
+        <a class="s-btn" href="#" aria-label="LinkedIn">li</a>
       </div>
     </div>
     <div class="footer-col">
       <h4>Organisation</h4>
-      <a href="#">About Us</a>
+      <a href="./about.html">About Us</a>
       <a href="#">Our Team</a>
       <a href="#">Financials</a>
       <a href="#">Press</a>
@@ -155,7 +163,7 @@
     </div>
     <div class="footer-col">
       <h4>Get Involved</h4>
-      <a href="#">Donate</a>
+      <a href="/donate">Donate</a>
       <a href="#">Volunteer</a>
       <a href="#">Fundraise</a>
       <a href="#">Corporate Partners</a>
@@ -168,7 +176,7 @@
   </div>
 
   <dialog class="lightbox" id="lightbox">
-    <button class="lightbox-close" type="button" aria-label="Close image">X</button>
+    <button class="lightbox-close" type="button" aria-label="Close image">✕</button>
     <img id="lightboxImg" alt="" />
     <div class="lightbox-body">
       <span id="lightboxTag"></span>
@@ -177,6 +185,7 @@
     </div>
   </dialog>
 
-  <script src="./gallery.js"></script>
+  <script src="./js/animations.js"></script>
+  <script src="./js/gallery.js"></script>
 </body>
 </html>
