@@ -1,0 +1,169 @@
+<%# views/donation/success.ejs — Place in: views/donation/success.ejs %>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/donation.css">
+</head>
+<body class="receipt-page">
+
+  <div class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-md-7 col-lg-6">
+
+        <%# ── Success Animation ── %>
+        <div class="text-center mb-4">
+          <div class="success-circle">
+            <i class="bi bi-check-lg success-check"></i>
+          </div>
+          <h2 class="mt-3 fw-bold text-success">Payment Successful!</h2>
+          <p class="text-muted">Thank you for your generous donation, <strong><%= donation.donorName %></strong>!</p>
+        </div>
+
+        <%# ── Receipt Card ── %>
+        <div class="receipt-card" id="receiptCard">
+          <div class="receipt-header">
+            <img src="/images/logo.png" alt="ACD NGO Logo" class="receipt-logo"
+              onerror="this.style.display='none'">
+            <div>
+              <h5 class="mb-0 fw-bold">ACD NGO</h5>
+              <small class="text-muted">Official Donation Receipt</small>
+            </div>
+          </div>
+          <hr>
+
+          <div class="receipt-amount-box">
+            <span class="receipt-amount-label">Donation Amount</span>
+            <span class="receipt-amount">₹<%= donation.amount.toLocaleString('en-IN') %></span>
+          </div>
+
+          <table class="receipt-table">
+            <tr>
+              <td class="receipt-key">Receipt No.</td>
+              <td class="receipt-val text-primary fw-semibold"><%= donation.receiptNumber %></td>
+            </tr>
+            <tr>
+              <td class="receipt-key">Donor Name</td>
+              <td class="receipt-val"><%= donation.donorName %></td>
+            </tr>
+            <tr>
+              <td class="receipt-key">Email</td>
+              <td class="receipt-val"><%= donation.email %></td>
+            </tr>
+            <tr>
+              <td class="receipt-key">Mobile</td>
+              <td class="receipt-val">+91 <%= donation.mobile %></td>
+            </tr>
+            <tr>
+              <td class="receipt-key">Payment ID</td>
+              <td class="receipt-val font-monospace small"><%= donation.razorpayPaymentId %></td>
+            </tr>
+            <tr>
+              <td class="receipt-key">Payment Method</td>
+              <td class="receipt-val text-capitalize"><%= donation.paymentMethod || 'Online' %></td>
+            </tr>
+            <tr>
+              <td class="receipt-key">Date & Time</td>
+              <td class="receipt-val">
+                <%= new Date(donation.createdAt).toLocaleString('en-IN', {
+                  year: 'numeric', month: 'long', day: 'numeric',
+                  hour: '2-digit', minute: '2-digit'
+                }) %>
+              </td>
+            </tr>
+          </table>
+
+          <% if (donation.message) { %>
+          <div class="receipt-message mt-3">
+            <i class="bi bi-chat-quote me-1 text-muted"></i>
+            <em class="text-muted small"><%= donation.message %></em>
+          </div>
+          <% } %>
+
+          <div class="receipt-footer mt-4">
+            <p class="small text-muted mb-1">
+              <i class="bi bi-info-circle me-1"></i>
+              This receipt is valid for 80G tax deduction. Please keep it for your records.
+            </p>
+            <p class="small text-muted mb-0">
+              A confirmation has also been sent to <strong><%= donation.email %></strong>
+            </p>
+          </div>
+        </div>
+
+        <%# ── Action Buttons ── %>
+        <div class="d-flex gap-2 mt-4 flex-wrap justify-content-center">
+          <button onclick="printReceipt()" class="btn btn-outline-primary">
+            <i class="bi bi-printer me-2"></i>Print Receipt
+          </button>
+          <a href="/donate" class="btn btn-primary">
+            <i class="bi bi-heart me-2"></i>Donate Again
+          </a>
+          <a href="/" class="btn btn-outline-secondary">
+            <i class="bi bi-house me-2"></i>Go Home
+          </a>
+        </div>
+
+        <%# ── Share Section ── %>
+        <div class="share-section mt-4 text-center">
+          <p class="text-muted small mb-2">Spread the word about ACD NGO 💚</p>
+          <div class="d-flex gap-2 justify-content-center">
+            <a href="https://wa.me/?text=I%20just%20donated%20to%20ACD%20NGO!%20Join%20me%3A%20https%3A%2F%2Facdngo.org%2Fdonate"
+               target="_blank" class="btn btn-sm btn-success">
+              <i class="bi bi-whatsapp me-1"></i>WhatsApp
+            </a>
+            <a href="https://twitter.com/intent/tweet?text=I+donated+to+%40ACDNGO+to+help+educate+children.+Join+me!+&url=https://acdngo.org/donate"
+               target="_blank" class="btn btn-sm btn-info text-white">
+              <i class="bi bi-twitter-x me-1"></i>Share
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function printReceipt() {
+      window.print();
+    }
+
+    // Confetti on load
+    window.addEventListener('load', () => {
+      const colors = ['#4f46e5','#10b981','#f59e0b','#ef4444','#06b6d4'];
+      for (let i = 0; i < 60; i++) {
+        setTimeout(() => {
+          const c = document.createElement('div');
+          c.className = 'confetti-piece';
+          c.style.cssText = `
+            position:fixed;left:${Math.random()*100}%;top:-10px;
+            width:8px;height:8px;border-radius:${Math.random()>0.5?'50%':'2px'};
+            background:${colors[Math.floor(Math.random()*colors.length)]};
+            animation:confettiFall ${1.5+Math.random()*2}s ease-in forwards;
+            z-index:9999;opacity:0.9;
+          `;
+          document.body.appendChild(c);
+          setTimeout(() => c.remove(), 4000);
+        }, i * 40);
+      }
+    });
+  </script>
+
+  <style>
+    @keyframes confettiFall {
+      to { top: 110vh; transform: rotate(720deg); opacity: 0; }
+    }
+    @media print {
+      body > *:not(.container) { display: none !important; }
+      .d-flex, .share-section { display: none !important; }
+      .receipt-card { box-shadow: none !important; border: 1px solid #ccc !important; }
+    }
+  </style>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

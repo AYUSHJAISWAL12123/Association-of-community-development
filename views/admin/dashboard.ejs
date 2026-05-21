@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — ACD Volunteers</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: 'DM Sans', sans-serif; background: #f0f2f5; color: #1a1a2e; }
+
+    /* ── TOP NAV ── */
+    .top-nav {
+      background: #0f0f1e;
+      padding: 0 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 60px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-brand { display: flex; flex-direction: column; }
+    .nav-brand .t { font-size: 11px; font-weight: 500; color: #2B8FBF; letter-spacing: 2px; text-transform: uppercase; }
+    .nav-brand .b { font-size: 10px; color: #3BAD8A; letter-spacing: 1.5px; text-transform: uppercase; }
+    .nav-right { display: flex; gap: 12px; align-items: center; }
+    .nav-right a {
+      color: #888; font-size: 13px; text-decoration: none;
+      padding: 7px 16px; border-radius: 20px;
+      border: 1px solid #2a2a3e;
+      transition: all 0.2s;
+    }
+    .nav-right a:hover { color: #7dd8c8; border-color: #2B8FBF; }
+    .rainbow-bar-top { height: 3px; background: linear-gradient(90deg, #2B8FBF, #3BAD8A, #7B4CA0, #C94F3A, #E8892A); }
+
+    /* ── LAYOUT ── */
+    .content { padding: 32px 36px; max-width: 1400px; margin: 0 auto; }
+
+    /* ── PAGE HEADER ── */
+    .page-header { margin-bottom: 28px; }
+    .page-header h1 { font-family: 'Playfair Display', serif; font-size: 30px; color: #1a1a2e; }
+    .page-header p  { font-size: 14px; color: #888; margin-top: 4px; }
+
+    /* ── STATS CARDS ── */
+    .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 28px; }
+    .stat-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 20px 24px;
+      border-left: 4px solid transparent;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+    .stat-card.blue   { border-color: #2B8FBF; }
+    .stat-card.amber  { border-color: #E8892A; }
+    .stat-card.green  { border-color: #3BAD8A; }
+    .stat-card.red    { border-color: #C94F3A; }
+    .stat-card .num { font-family: 'Playfair Display', serif; font-size: 34px; font-weight: 700; color: #1a1a2e; }
+    .stat-card .lbl { font-size: 12px; color: #888; margin-top: 4px; text-transform: uppercase; letter-spacing: 1px; }
+
+    /* ── FILTERS ── */
+    .filters-row {
+      background: #fff;
+      border-radius: 14px;
+      padding: 16px 20px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      flex-wrap: wrap;
+    }
+    .filters-row form { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; width: 100%; }
+    .filters-row input,
+    .filters-row select {
+      padding: 9px 14px;
+      border: 1.5px solid #e0e0e0;
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .filters-row input:focus,
+    .filters-row select:focus { border-color: #2B8FBF; }
+    .filters-row input { flex: 1; min-width: 200px; }
+    .filter-btn {
+      background: linear-gradient(135deg, #2B8FBF, #3BAD8A);
+      color: #fff;
+      padding: 9px 20px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .clear-btn {
+      background: #f0f2f5;
+      color: #666;
+      padding: 9px 16px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      text-decoration: none;
+    }
+
+    /* ── TABLE ── */
+    .table-wrap {
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+    table { width: 100%; border-collapse: collapse; }
+    thead { background: #f8fafc; }
+    thead th {
+      padding: 14px 16px;
+      text-align: left;
+      font-size: 11px;
+      font-weight: 500;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+    tbody tr { border-top: 1px solid #f0f2f5; transition: background 0.15s; }
+    tbody tr:hover { background: #fafbff; }
+    tbody td { padding: 14px 16px; font-size: 13px; color: #444; vertical-align: middle; }
+    .td-name  { font-weight: 500; color: #1a1a2e; }
+    .td-date  { color: #aaa; font-size: 12px; white-space: nowrap; }
+
+    /* Avatar */
+    .avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: linear-gradient(135deg, #2B8FBF, #7B4CA0);
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 14px; font-weight: 600;
+      overflow: hidden;
+    }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .name-cell { display: flex; align-items: center; gap: 10px; }
+
+    /* Skills tags */
+    .skill-tag {
+      display: inline-block;
+      background: rgba(43,143,191,0.1);
+      color: #2B8FBF;
+      border-radius: 12px;
+      padding: 3px 9px;
+      font-size: 11px;
+      margin: 2px 2px 2px 0;
+    }
+
+    /* Status badge */
+    .status-badge {
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 500;
+    }
+    .status-Pending  { background: rgba(232,137,42,0.12); color: #E8892A; }
+    .status-Approved { background: rgba(59,173,138,0.12); color: #3BAD8A; }
+    .status-Rejected { background: rgba(201,79,58,0.12);  color: #C94F3A; }
+
+    /* Action buttons */
+    .action-row { display: flex; gap: 8px; align-items: center; }
+    .btn-approve, .btn-reject, .btn-delete {
+      padding: 6px 12px; border-radius: 6px; border: none;
+      cursor: pointer; font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 500;
+      transition: opacity 0.15s;
+    }
+    .btn-approve { background: rgba(59,173,138,0.12);  color: #3BAD8A; }
+    .btn-reject  { background: rgba(232,137,42,0.12);  color: #E8892A; }
+    .btn-delete  { background: rgba(201,79,58,0.12);   color: #C94F3A; }
+    .btn-approve:hover, .btn-reject:hover, .btn-delete:hover { opacity: 0.7; }
+
+    /* Empty state */
+    .empty-state {
+      text-align: center;
+      padding: 64px 24px;
+      color: #aaa;
+    }
+    .empty-state .icon { font-size: 40px; margin-bottom: 12px; }
+    .empty-state p { font-size: 14px; }
+
+    /* Toast notification */
+    #toast {
+      position: fixed;
+      bottom: 28px; right: 28px;
+      background: #1a1a2e;
+      color: #fff;
+      padding: 14px 22px;
+      border-radius: 12px;
+      font-size: 13px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s;
+      z-index: 9999;
+    }
+    #toast.show { transform: translateY(0); opacity: 1; }
+    #toast.success { border-left: 4px solid #3BAD8A; }
+    #toast.error   { border-left: 4px solid #C94F3A; }
+  </style>
+</head>
+<body>
+
+<div class="rainbow-bar-top"></div>
+<nav class="top-nav">
+  <div class="nav-brand">
+    <span class="t">Association</span>
+    <span class="b">of Community Development</span>
+  </div>
+  <div class="nav-right">
+    <a href="/">← Website</a>
+    <a href="/admin/logout">Logout</a>
+  </div>
+</nav>
+
+<div class="content">
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <h1>Volunteer Dashboard</h1>
+    <p>Manage all volunteer applications submitted through the website.</p>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-row">
+    <div class="stat-card blue">
+      <div class="num"><%= stats.total %></div>
+      <div class="lbl">Total Applications</div>
+    </div>
+    <div class="stat-card amber">
+      <div class="num"><%= stats.pending %></div>
+      <div class="lbl">Pending Review</div>
+    </div>
+    <div class="stat-card green">
+      <div class="num"><%= stats.approved %></div>
+      <div class="lbl">Approved</div>
+    </div>
+    <div class="stat-card red">
+      <div class="num"><%= stats.rejected %></div>
+      <div class="lbl">Rejected</div>
+    </div>
+  </div>
+
+  <!-- Filters -->
+  <div class="filters-row">
+    <form method="GET" action="/admin/dashboard">
+      <input type="text" name="search" placeholder="🔍  Search by name, email or city..." value="<%= filters.search %>" />
+      <select name="status">
+        <option value="all"     <%= filters.status === 'all'      ? 'selected' : '' %>>All Status</option>
+        <option value="Pending" <%= filters.status === 'Pending'  ? 'selected' : '' %>>Pending</option>
+        <option value="Approved"<%= filters.status === 'Approved' ? 'selected' : '' %>>Approved</option>
+        <option value="Rejected"<%= filters.status === 'Rejected' ? 'selected' : '' %>>Rejected</option>
+      </select>
+      <button type="submit" class="filter-btn">Filter</button>
+      <a href="/admin/dashboard" class="clear-btn">Clear</a>
+    </form>
+  </div>
+
+  <!-- Table -->
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Volunteer</th>
+          <th>Contact</th>
+          <th>Age / City</th>
+          <th>Skills</th>
+          <th>Availability</th>
+          <th>Status</th>
+          <th>Submitted</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (volunteers.length === 0) { %>
+          <tr>
+            <td colspan="8">
+              <div class="empty-state">
+                <div class="icon">🌱</div>
+                <p>No volunteer applications found.</p>
+              </div>
+            </td>
+          </tr>
+        <% } else { %>
+          <% volunteers.forEach(v => { %>
+          <tr data-id="<%= v._id %>">
+            <td>
+              <div class="name-cell">
+                <div class="avatar">
+                  <% if (v.profilePhoto) { %>
+                    <img src="/uploads/<%= v.profilePhoto %>" alt="<%= v.fullName %>" />
+                  <% } else { %>
+                    <%= v.fullName.charAt(0).toUpperCase() %>
+                  <% } %>
+                </div>
+                <span class="td-name"><%= v.fullName %></span>
+              </div>
+            </td>
+            <td>
+              <div><%= v.email %></div>
+              <div style="color:#aaa;font-size:12px;margin-top:2px;"><%= v.phone %></div>
+            </td>
+            <td><%= v.age %> yrs · <%= v.city %></td>
+            <td>
+              <% v.skills.slice(0,3).forEach(s => { %>
+                <span class="skill-tag"><%= s %></span>
+              <% }) %>
+              <% if (v.skills.length > 3) { %>
+                <span class="skill-tag">+<%= v.skills.length - 3 %></span>
+              <% } %>
+            </td>
+            <td><%= v.availability %></td>
+            <td>
+              <span class="status-badge status-<%= v.status %>"><%= v.status %></span>
+            </td>
+            <td class="td-date"><%= new Date(v.submittedAt).toLocaleDateString('en-IN', {day:'2-digit',month:'short',year:'numeric'}) %></td>
+            <td>
+              <div class="action-row">
+                <% if (v.status !== 'Approved') { %>
+                  <button class="btn-approve" onclick="updateStatus('<%= v._id %>', 'Approved', this)">Approve</button>
+                <% } %>
+                <% if (v.status !== 'Rejected') { %>
+                  <button class="btn-reject" onclick="updateStatus('<%= v._id %>', 'Rejected', this)">Reject</button>
+                <% } %>
+                <button class="btn-delete" onclick="deleteVolunteer('<%= v._id %>', this)">Delete</button>
+              </div>
+            </td>
+          </tr>
+          <% }) %>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Toast notification -->
+<div id="toast"></div>
+
+<script>
+  function showToast(msg, type = 'success') {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.className = `show ${type}`;
+    setTimeout(() => { t.className = ''; }, 3500);
+  }
+
+  async function updateStatus(id, status, btn) {
+    try {
+      const res = await fetch(`/admin/volunteer/${id}/status`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status })
+      });
+      const data = await res.json();
+      if (data.success) {
+        showToast(`Status updated to ${status}`, 'success');
+        setTimeout(() => location.reload(), 800);
+      } else {
+        showToast('Update failed.', 'error');
+      }
+    } catch (e) {
+      showToast('Network error.', 'error');
+    }
+  }
+
+  async function deleteVolunteer(id, btn) {
+    if (!confirm('Are you sure you want to delete this volunteer record? This cannot be undone.')) return;
+    try {
+      const res = await fetch(`/admin/volunteer/${id}`, { method: 'DELETE' });
+      const data = await res.json();
+      if (data.success) {
+        showToast('Volunteer deleted.', 'success');
+        const row = btn.closest('tr');
+        row.style.transition = 'opacity 0.3s';
+        row.style.opacity = '0';
+        setTimeout(() => row.remove(), 300);
+      } else {
+        showToast('Delete failed.', 'error');
+      }
+    } catch (e) {
+      showToast('Network error.', 'error');
+    }
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Association of Community Development</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./css/index.css">
+<!-- 1. Link the volunteer modal CSS -->
+<link rel="stylesheet" href="./css/volunteer-modal.css">
+</head>
+<body>
+
+<!-- ===========================
+     NAVIGATION
+=========================== -->
+<div class="rainbow-bar"></div>
+<nav>
+  <div class="logo">
+    <img id="ngo-logo" src="./images/Screenshot 2026-04-29 162627.png" alt="ACD Logo" />
+    <div class="logo-text">
+      <span class="top">Association</span>
+      <span class="bottom">of Community Development</span>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a href="./about.html">About</a>
+    <a href="#">Causes</a>
+    <a href="./gallery.html">Gallery</a>
+    <a href="#">Stories</a>
+    <a href="/donate" class="nav-cta">Donate Now</a>
+  </div>
+</nav>
+
+<!-- ===========================
+     HERO
+=========================== -->
+<section class="hero">
+  <div style="position:relative;z-index:2;">
+    <span class="hero-tag">🌍 Empowering Communities Since 2025</span>
+    <h1>
+      <span class="teal">Together</span> we build<br>
+      <span class="coral">stronger</span><br>communities.
+    </h1>
+    <p>We connect people, resources, and purpose to create lasting change — lifting lives through education, health, and sustainable development.</p>
+    <div class="hero-btns">
+      <button class="btn-primary">Explore Our Work</button>
+      <button class="btn-outline" data-volunteer-open>Become a Volunteer</button>
+    </div>
+  </div>
+  <div class="hero-visual" style="position:relative;z-index:2;">
+    <div class="hero-logo-bg">
+      <img src="./images/close-up-people-volunteer-teamwork-putting-finger-star-shapehands-togetherstack-handsunity-teamwork-world-environment-day.jpg" alt="ACD Logo" />
+    </div>
+    <div class="floating-badge">
+      <div class="num">2.4k+</div>
+      <div class="lbl">Lives touched in India</div>
+    </div>
+    <div class="floating-badge2">
+      <div class="dot-multi">
+        <span style="background:#2B8FBF;"></span>
+        <span style="background:#C94F3A;"></span>
+        <span style="background:#3BAD8A;"></span>
+        <span style="background:#7B4CA0;"></span>
+      </div>
+      <div>
+        <div class="b-text">20+ Districts</div>
+        <div class="b-sub">Active programs</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===========================
+     STATS BAR
+=========================== -->
+<div class="stats-bar">
+  <div class="stat-item"><div class="n">20+</div><div class="l">Districts</div></div>
+  <div class="stat-item"><div class="n">400</div><div class="l">Volunteers</div></div>
+  <div class="stat-item"><div class="n">10 Lakhs</div><div class="l">Raised This Year</div></div>
+  <div class="stat-item"><div class="n">73%</div><div class="l">Impact Rating</div></div>
+</div>
+
+<!-- ===========================
+     CAUSES
+=========================== -->
+<section class="section causes">
+  <div class="causes-header">
+    <div>
+      <span class="section-tag tag-coral">Active Campaigns</span>
+      <h2>Causes that need<br>your support</h2>
+    </div>
+    <p class="sub">Every donation goes directly to the people and programs that need it most — no overhead, all heart.</p>
+  </div>
+  <div class="causes-grid">
+    <div class="cause-card">
+      <div class="cause-img coral-g">
+        <div class="c-icon">🌳</div>
+        <span class="cause-badge">Environment</span>
+      </div>
+      <div class="cause-body">
+        <h3>Reforestation Initiative</h3>
+        <p>Planting 1 million trees across deforested regions of South Asia and Africa.</p>
+        <div class="progress-bar"><div class="progress-fill pf-coral" style="width:74%"></div></div>
+        <div class="cause-meta"><span><strong>₹18.4L</strong> raised</span><span>74% of goal</span></div>
+      </div>
+    </div>
+    <div class="cause-card">
+      <div class="cause-img teal-g">
+        <div class="c-icon">📚</div>
+        <span class="cause-badge">Education</span>
+      </div>
+      <div class="cause-body">
+        <h3>Rural School Access</h3>
+        <p>Building 40 new schools and providing materials for 8,000 children in rural districts.</p>
+        <div class="progress-bar"><div class="progress-fill pf-teal" style="width:58%"></div></div>
+        <div class="cause-meta"><span><strong>₹9.6L</strong> raised</span><span>58% of goal</span></div>
+      </div>
+    </div>
+    <div class="cause-card">
+      <div class="cause-img purple-g">
+        <div class="c-icon">💧</div>
+        <span class="cause-badge">Clean Water</span>
+      </div>
+      <div class="cause-body">
+        <h3>Safe Water Wells</h3>
+        <p>Delivering clean water access to 200+ villages lacking basic sanitation infrastructure.</p>
+        <div class="progress-bar"><div class="progress-fill pf-purple" style="width:89%"></div></div>
+        <div class="cause-meta"><span><strong>₹22.1L</strong> raised</span><span>89% of goal</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===========================
+     MISSION
+=========================== -->
+<section class="section mission">
+  <div class="mission-grid">
+    <div class="mission-img-wrap">
+      <img src="./images/Screenshot 2026-04-29 162627.png" alt="ACD Logo" />
+    </div>
+    <div>
+      <span class="section-tag tag-teal">Our Mission</span>
+      <h2>Why we do<br>what we do</h2>
+      <p class="sub">Every person deserves dignity, opportunity, and a healthy community. ACD was founded on that belief — and we've never looked back.</p>
+      <div class="mission-features">
+        <div class="feature">
+          <div class="f-dot d1">🤝</div>
+          <div class="f-body">
+            <h4>Community-first approach</h4>
+            <p>We work with local leaders and communities — not around them — to drive lasting change.</p>
+          </div>
+        </div>
+        <div class="feature">
+          <div class="f-dot d2">📊</div>
+          <div class="f-body">
+            <h4>Radical transparency</h4>
+            <p>Every rupee is tracked and reported. You'll always know exactly how your donation is used.</p>
+          </div>
+        </div>
+        <div class="feature">
+          <div class="f-dot d3">🌍</div>
+          <div class="f-body">
+            <h4>Global reach, local impact</h4>
+            <p>48 countries. One mission. Hyperlocal teams embedded in the communities they serve.</p>
+          </div>
+        </div>
+      </div>
+      <button class="btn-primary" style="margin-top:32px;" data-volunteer-open>Join Our Team →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===========================
+     TEAM
+=========================== -->
+<section class="section volunteers">
+  <span class="section-tag">Our People</span>
+  <h2 style="margin-top:8px;">The humans behind<br>the mission</h2>
+  <div class="volunteer-grid">
+    <div class="v-card">
+      <div class="v-avatar va-teal">A</div>
+      <div class="v-name">Ashish Singh</div>
+      <div class="v-role">Field Coordinator, Lucknow</div>
+      <p class="v-quote">"Working with ACD gave me a purpose I never knew I was searching for."</p>
+    </div>
+    <div class="v-card">
+      <div class="v-avatar va-coral">R</div>
+      <div class="v-name">Ravi Nair</div>
+      <div class="v-role">Water Engineer, Lucknow</div>
+      <p class="v-quote">"The day we switched on the first clean-water pump — I'll never forget those faces."</p>
+    </div>
+    <div class="v-card">
+      <div class="v-avatar va-purple">P</div>
+      <div class="v-name">Ayush Jaiwal</div>
+      <div class="v-role">Education Lead, Nagpur</div>
+      <p class="v-quote">"Each classroom we build is a promise to the next generation."</p>
+    </div>
+    <div class="v-card">
+      <div class="v-avatar va-green">S</div>
+      <div class="v-name">Samuel Osei</div>
+      <div class="v-role">Forest Ranger, Lucknow</div>
+      <p class="v-quote">"Restoring forests is restoring futures. I believe that with everything I have."</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===========================
+     DONATE
+=========================== -->
+<div class="donate-section" id="donate">
+  <div>
+    <h2>Make a difference<br>today.</h2>
+    <p>Your generosity — no matter the size — directly funds clean water, education, and community development for those who need it most.</p>
+  </div>
+  <div class="donate-card">
+    <h3>Choose an amount to donate</h3>
+    <div class="amount-grid" id="homeAmountGrid">
+      <button class="amount-btn" data-amount="500">₹500</button>
+      <button class="amount-btn active" data-amount="1000">₹1,000</button>
+      <button class="amount-btn" data-amount="2500">₹2,500</button>
+      <button class="amount-btn" data-amount="5000">₹5,000</button>
+      <button class="amount-btn" data-amount="10000">₹10,000</button>
+      <button class="amount-btn" data-amount="25000">₹25,000</button>
+    </div>
+    <input class="custom-input" id="homeCustomAmount" type="number" min="1" placeholder="Or enter a custom amount (₹)" />
+    <button class="donate-btn" id="homeDonateBtn">🔒 Donate Securely →</button>
+  </div>
+</div>
+
+<script>
+  // ── Home page donate section ──────────────────────────────
+  (function () {
+    let selectedAmt = 1000;
+
+    const grid      = document.getElementById('homeAmountGrid');
+    const customInp = document.getElementById('homeCustomAmount');
+    const donateBtn = document.getElementById('homeDonateBtn');
+
+    grid.querySelectorAll('.amount-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        grid.querySelectorAll('.amount-btn').forEach(function (b) { b.classList.remove('active'); });
+        this.classList.add('active');
+        selectedAmt = parseInt(this.dataset.amount);
+        customInp.value = '';
+      });
+    });
+
+    customInp.addEventListener('input', function () {
+      var val = parseInt(this.value);
+      if (val > 0) {
+        grid.querySelectorAll('.amount-btn').forEach(function (b) { b.classList.remove('active'); });
+        selectedAmt = val;
+      }
+    });
+
+    donateBtn.addEventListener('click', function () {
+      var amt = customInp.value ? parseInt(customInp.value) : selectedAmt;
+      if (!amt || amt < 1) {
+        alert('Please select or enter a valid donation amount.');
+        return;
+      }
+      window.location.href = '/donate?amount=' + amt;
+    });
+  })();
+</script>
+
+<!-- ===========================
+     FOOTER
+=========================== -->
+<footer>
+  <div>
+    <div class="footer-brand-name">Association</div>
+    <div class="footer-brand-sub">of Community Development</div>
+    <p class="footer-desc">A registered non-profit working at the heart of communities across 48 countries since 2003.</p>
+    <div class="social-row">
+      <a class="s-btn" href="#">tw</a>
+      <a class="s-btn" href="#">ig</a>
+      <a class="s-btn" href="#">fb</a>
+      <a class="s-btn" href="#">li</a>
+    </div>
+  </div>
+  <div class="footer-col">
+    <h4>Organisation</h4>
+    <a href="#">About Us</a>
+    <a href="#">Our Team</a>
+    <a href="#">Financials</a>
+    <a href="#">Press</a>
+    <a href="#">Careers</a>
+  </div>
+  <div class="footer-col">
+    <h4>Causes</h4>
+    <a href="#">Environment</a>
+    <a href="#">Education</a>
+    <a href="#">Clean Water</a>
+    <a href="#">Healthcare</a>
+    <a href="#">Women's Rights</a>
+  </div>
+  <div class="footer-col">
+    <h4>Get Involved</h4>
+    <a href="/donate">Donate</a>
+    <a href="#" data-volunteer-open>Volunteer</a>
+    <a href="#">Fundraise</a>
+    <a href="#">Corporate Partners</a>
+    <a href="#">Contact</a>
+  </div>
+</footer>
+
+<div class="footer-bottom">
+  <p><span id="footer-secret-text">© 2026 Association of Community Development. All rights reserved.</span></p>
+  <p>Privacy Policy · Terms of Use</p>
+</div>
+
+<!-- Hidden admin elements (invisible to users) -->
+<div id="admin-toast"></div>
+<link rel="stylesheet" href="./css/hidden-admin.css">
+<script src="./js/hidden-admin.js"></script>
+
+<!-- =====================================================
+     VOLUNTEER REGISTRATION MODAL
+===================================================== -->
+<div id="volunteerModal" role="dialog" aria-modal="true" aria-labelledby="vmTitle">
+  <div class="vm-box">
+    <div class="vm-rainbow"></div>
+    <div class="vm-header">
+      <div class="vm-header-text">
+        <span class="vm-tag">🌱 Join Our Team</span>
+        <h2 id="vmTitle">Volunteer with ACD</h2>
+        <p>Fill in the form below and we'll get back to you within 2–3 days.</p>
+      </div>
+      <button class="vm-close" id="vmClose" aria-label="Close modal">✕</button>
+    </div>
+    <div style="padding: 0 36px;">
+      <div class="vm-alert success" id="vmSuccess" role="alert">
+        <span style="font-size:18px;">✅</span>
+        <span>Application submitted!</span>
+      </div>
+      <div class="vm-alert error-alert" id="vmError" role="alert">
+        <span style="font-size:18px;">⚠️</span>
+        <span>Something went wrong.</span>
+      </div>
+    </div>
+    <form id="volunteerForm" class="vm-form" novalidate enctype="multipart/form-data">
+      <div class="vm-grid-2">
+        <div class="vm-field">
+          <label for="fullName">Full Name <span class="req">*</span></label>
+          <input type="text" id="fullName" name="fullName" placeholder="e.g. Priya Sharma" autocomplete="name" />
+          <div class="vm-error-msg"></div>
+        </div>
+        <div class="vm-field">
+          <label for="email">Email Address <span class="req">*</span></label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" />
+          <div class="vm-error-msg"></div>
+        </div>
+      </div>
+      <div class="vm-grid-2">
+        <div class="vm-field">
+          <label for="phone">Phone Number <span class="req">*</span></label>
+          <input type="tel" id="phone" name="phone" placeholder="10-digit mobile number" autocomplete="tel" maxlength="10" />
+          <div class="vm-error-msg"></div>
+        </div>
+        <div class="vm-field">
+          <label for="age">Age <span class="req">*</span></label>
+          <input type="number" id="age" name="age" placeholder="e.g. 24" min="16" max="80" />
+          <div class="vm-error-msg"></div>
+        </div>
+      </div>
+      <div class="vm-grid-2">
+        <div class="vm-field">
+          <label for="city">City <span class="req">*</span></label>
+          <input type="text" id="city" name="city" placeholder="e.g. Nagpur" autocomplete="address-level2" />
+          <div class="vm-error-msg"></div>
+        </div>
+        <div class="vm-field">
+          <label for="availability">Availability <span class="req">*</span></label>
+          <select id="availability" name="availability">
+            <option value="">Select your availability</option>
+            <option value="Weekdays">Weekdays</option>
+            <option value="Weekends">Weekends</option>
+            <option value="Both">Both Weekdays & Weekends</option>
+            <option value="Flexible">Flexible / Remote</option>
+          </select>
+          <div class="vm-error-msg"></div>
+        </div>
+      </div>
+      <div class="vm-field">
+        <label>Skills <span class="req">*</span> <span style="color:#aaa;font-size:10px;">(select all that apply)</span></label>
+        <div class="vm-skills-grid" id="skillsWrapper">
+          <span class="skill-chip" data-skill="Teaching">📚 Teaching</span>
+          <span class="skill-chip" data-skill="Healthcare">🏥 Healthcare</span>
+          <span class="skill-chip" data-skill="Engineering">🔧 Engineering</span>
+          <span class="skill-chip" data-skill="Tech / IT">💻 Tech / IT</span>
+          <span class="skill-chip" data-skill="Social Work">🤝 Social Work</span>
+          <span class="skill-chip" data-skill="Agriculture">🌾 Agriculture</span>
+          <span class="skill-chip" data-skill="Photography">📷 Photography</span>
+          <span class="skill-chip" data-skill="Fundraising">💰 Fundraising</span>
+          <span class="skill-chip" data-skill="Management">📋 Management</span>
+          <span class="skill-chip" data-skill="Legal">⚖️ Legal</span>
+          <span class="skill-chip" data-skill="Design">🎨 Design</span>
+          <span class="skill-chip" data-skill="Marketing">📣 Marketing</span>
+        </div>
+        <input type="hidden" id="selectedSkills" name="skills" />
+        <div class="vm-error-msg show" id="skillsError" style="display:none;">Please select at least one skill.</div>
+      </div>
+      <div class="vm-field">
+        <label for="motivation">Why do you want to volunteer? <span class="req">*</span></label>
+        <textarea id="motivation" name="motivation" placeholder="Tell us what drives you to volunteer with ACD, and what you hope to contribute..." maxlength="1000"></textarea>
+        <div class="vm-char-count" id="charCount">0 / 1000</div>
+        <div class="vm-error-msg"></div>
+      </div>
+      <div class="vm-field">
+        <label>Profile Photo <span style="color:#aaa;font-size:10px;">(optional, max 3 MB)</span></label>
+        <label class="vm-photo-label" id="photoLabel" style="cursor:pointer;">
+          <img id="photoPreview" src="" alt="Preview" />
+          <span class="photo-icon">📸</span>
+          <span class="photo-text">Click to upload your photo</span>
+          <span class="photo-hint">JPG, PNG or WEBP — max 3 MB</span>
+        </label>
+        <input type="file" id="profilePhoto" name="profilePhoto" accept="image/jpeg,image/png,image/webp,image/gif" />
+      </div>
+      <button type="submit" class="vm-submit-btn" id="vmSubmit">
+        <span id="vmSubmitText">🌿 Submit My Application</span>
+        <div class="vm-spinner" id="vmSpinner"></div>
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- Load the volunteer modal script (must be at bottom of body) -->
+<script src="./js/volunteer-modal.js"></script>
+</body>
+</html>

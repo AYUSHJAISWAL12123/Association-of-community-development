@@ -1,0 +1,54 @@
+<%#
+  views/partials/hidden-admin-elements.ejs
+  ──────────────────────────────────────────
+  Include this partial at the BOTTOM of your layout/index EJS file,
+  just before </body>.
+
+  In your layout.ejs or index page:
+      <%- include('partials/hidden-admin-elements') %>
+
+  ALSO: Wrap your existing NGO logo image with  id="ngo-logo"
+  Example — find your navbar logo and change to:
+      <img id="ngo-logo" src="/images/logo.png" alt="NGO Logo" ...>
+
+  And add  id="footer-secret-text"  to your copyright line:
+      <span id="footer-secret-text">&copy; 2025 ACD NGO. All rights reserved.</span>
+
+  Add the invisible hotspot inside your <footer> element:
+      <div id="admin-secret-zone"></div>
+%>
+
+<%# ── Toast notification container (auto-styled by CSS) ── %>
+<div id="admin-toast"></div>
+
+<%# ── Load hidden-admin assets ── %>
+<link rel="stylesheet" href="/css/hidden-admin.css">
+<script src="/js/hidden-admin.js"></script>
+
+<%#
+  ════════════════════════════════════════════════════════════
+  CHECKLIST — what to add/change in your existing HTML/EJS
+  ════════════════════════════════════════════════════════════
+
+  1. NGO Logo (in navbar):
+     <img id="ngo-logo" src="..." alt="ACD Logo" class="navbar-brand-img">
+     └─ Double-click → /admin
+
+  2. Footer copyright text:
+     <span id="footer-secret-text">© 2025 ACD NGO. All rights reserved.</span>
+     └─ Click 5× rapidly → reveals secret FAB + redirects to /admin
+
+  3. Inside <footer> (last child):
+     <div id="admin-secret-zone"></div>
+     └─ Click bottom-left corner of footer → /admin
+
+  4. Keyboard shortcut — no HTML needed:
+     Ctrl + Shift + A → /admin
+
+  5. Secret FAB — created by JS automatically:
+     Appears for 8 seconds after Method 3 is triggered.
+
+  6. URL trigger — add to server.js home route:
+     if (req.query.access === 'x7k2m9') return res.redirect('/admin');
+     Visit: https://yoursite.com/?access=x7k2m9 → /admin
+%>
