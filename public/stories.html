@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Read testimonials from beneficiaries, volunteers, donors, and partners of the Association of Community Development." />
+  <title>Stories & Testimonials | Association of Community Development</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/animations.css" />
+  <link rel="stylesheet" href="./css/nav-dropdown.css" />
+  <link rel="stylesheet" href="./css/gallery.css" />
+  <link rel="stylesheet" href="./css/stories.css" />
+</head>
+<body>
+  <div class="rainbow-bar"></div>
+
+  <nav id="mainNav">
+    <a class="logo" href="./index.html">
+      <img src="./images/Screenshot 2026-04-29 162627.png" alt="ACD Logo" />
+      <span class="logo-text">
+        <span class="top">Association</span>
+        <span class="bottom">of Community Development</span>
+      </span>
+    </a>
+
+    <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <div class="nav-links" id="navLinks">
+      <a href="./index.html" class="animated-underline">Home</a>
+      <a href="./about.html" class="animated-underline">About</a>
+      <div class="nav-dropdown">
+        <button type="button" class="nav-dropdown-toggle" aria-expanded="false" aria-haspopup="true">
+          Gallery
+          <span class="nav-dropdown-chevron" aria-hidden="true">▾</span>
+        </button>
+        <ul class="nav-dropdown-menu" role="menu">
+          <li role="none"><a href="./gallery.html" role="menuitem">Images</a></li>
+          <li role="none"><a href="./gallery-videos.html" role="menuitem">Videos</a></li>
+        </ul>
+      </div>
+      <a href="./stories.html" class="animated-underline is-active">Stories</a>
+      <a href="#footer" class="animated-underline">Contact</a>
+      <a href="/donate" class="nav-cta btn-shine">Donate Now</a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="page-hero">
+      <div class="particle-canvas" id="galleryParticles"></div>
+      <span class="section-tag tag-green hero-animate-1">Impact Stories</span>
+      <h1 class="hero-animate-2">Voices from our community</h1>
+      <p class="hero-animate-3">Real testimonials from families, volunteers, donors, and partners whose lives have been touched by ACD's work.</p>
+    </section>
+
+    <section class="stories-section">
+      <div class="stories-intro reveal reveal-up">
+        <span class="eyebrow">Testimonials</span>
+        <h2>Lives we've changed together</h2>
+        <p>Every story here is shared with permission. These reviews reflect the trust communities place in our programs across education, relief, health, and sustainability.</p>
+      </div>
+
+      <div class="stories-stats reveal reveal-up">
+        <div class="stories-stat">
+          <strong id="statCount">12+</strong>
+          <span>Stories shared</span>
+        </div>
+        <div class="stories-stat">
+          <strong>4.9</strong>
+          <span>Average community rating</span>
+        </div>
+        <div class="stories-stat">
+          <strong>20+</strong>
+          <span>Districts represented</span>
+        </div>
+      </div>
+
+      <article class="featured-testimonial reveal reveal-up" id="featuredTestimonial" aria-label="Featured testimonial"></article>
+
+      <div class="stories-filters reveal reveal-up" role="tablist" aria-label="Filter testimonials">
+        <button class="stories-filter-btn active" type="button" data-filter="all">All</button>
+        <button class="stories-filter-btn" type="button" data-filter="beneficiary">Beneficiaries</button>
+        <button class="stories-filter-btn" type="button" data-filter="volunteer">Volunteers</button>
+        <button class="stories-filter-btn" type="button" data-filter="donor">Donors</button>
+        <button class="stories-filter-btn" type="button" data-filter="partner">Partners</button>
+      </div>
+
+      <div class="testimonials-grid" id="testimonialsGrid"></div>
+    </section>
+  </main>
+
+  <footer id="footer">
+    <div>
+      <div class="footer-brand-name">Association</div>
+      <div class="footer-brand-sub">of Community Development</div>
+      <p class="footer-desc">A registered non-profit working at the heart of communities across 48 countries since 2003.</p>
+      <div class="social-row">
+        <a class="s-btn" href="#" aria-label="Twitter">tw</a>
+        <a class="s-btn" href="#" aria-label="Instagram">ig</a>
+        <a class="s-btn" href="#" aria-label="Facebook">fb</a>
+        <a class="s-btn" href="#" aria-label="LinkedIn">li</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Organisation</h4>
+      <a href="./about.html">About Us</a>
+      <a href="#">Our Team</a>
+      <a href="#">Financials</a>
+      <a href="#">Press</a>
+      <a href="#">Careers</a>
+    </div>
+    <div class="footer-col">
+      <h4>Gallery</h4>
+      <a href="./gallery.html">Images</a>
+      <a href="./gallery-videos.html">Videos</a>
+      <a href="./stories.html">Stories</a>
+    </div>
+    <div class="footer-col">
+      <h4>Get Involved</h4>
+      <a href="/donate">Donate</a>
+      <a href="./index.html?volunteer=1">Volunteer</a>
+      <a href="#">Fundraise</a>
+      <a href="#">Corporate Partners</a>
+      <a href="#footer">Contact</a>
+    </div>
+  </footer>
+  <div class="footer-bottom">
+    <p>© 2026 Association of Community Development. All rights reserved.</p>
+    <p>Privacy Policy · Terms of Use</p>
+  </div>
+
+  <script src="./js/testimonials.js"></script>
+  <script src="./js/nav-dropdown.js"></script>
+  <script src="./js/animations.js"></script>
+  <script src="./js/stories-page.js"></script>
+  <script>
+    (function () {
+      var count = (window.ACD_TESTIMONIALS || []).length;
+      var el = document.getElementById('statCount');
+      if (el && count) el.textContent = count + '+';
+    })();
+  </script>
+</body>
+</html>

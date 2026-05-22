@@ -158,7 +158,8 @@ nav.scrolled .logo img {
   transition: color 0.3s ease;
 }
 
-.nav-links a:hover {
+.nav-links a:hover,
+.nav-links a.is-active {
   color: var(--teal);
 }
 
