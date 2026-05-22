@@ -1,29 +1,3 @@
-/* Get Involved dropdown */
-(function initInvolveDropdown() {
-    const dropdown = document.querySelector(".nav-dropdown");
-    if (!dropdown) return;
-
-    const toggle = dropdown.querySelector(".nav-dropdown-toggle");
-
-    toggle.addEventListener("click", function (e) {
-        e.stopPropagation();
-        const isOpen = dropdown.classList.toggle("open");
-        toggle.setAttribute("aria-expanded", isOpen);
-    });
-
-    document.addEventListener("click", function () {
-        dropdown.classList.remove("open");
-        toggle.setAttribute("aria-expanded", "false");
-    });
-
-    document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape") {
-            dropdown.classList.remove("open");
-            toggle.setAttribute("aria-expanded", "false");
-        }
-    });
-})();
-
 const slides = document.querySelectorAll(".slide");
 const dots = document.querySelectorAll(".dot");
 

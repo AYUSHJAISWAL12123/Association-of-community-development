@@ -614,6 +614,34 @@
     });
   }
 
+  /* ----------------------------------------------------------
+   *  Hero YouTube embed (set data-youtube-id on .hero-video)
+   * -------------------------------------------------------- */
+  function initHeroYoutube() {
+    var wrap = document.querySelector('.hero-video[data-youtube-id]');
+    if (!wrap) return;
+
+    var iframe = wrap.querySelector('.hero-youtube');
+    if (!iframe) return;
+
+    var id = (wrap.getAttribute('data-youtube-id') || '').trim();
+    if ((!id || id === 'YOUR_VIDEO_ID') && window.ACD_YOUTUBE_VIDEOS && window.ACD_YOUTUBE_VIDEOS[0]) {
+      id = window.ACD_YOUTUBE_VIDEOS[0].id;
+    }
+    if (!id || id === 'YOUR_VIDEO_ID') {
+      wrap.classList.add('hero-video--placeholder');
+      wrap.innerHTML =
+        '<p class="hero-video-placeholder">Add your YouTube video ID in <code>index.html</code> on <code>data-youtube-id</code>.</p>';
+      return;
+    }
+
+    iframe.src =
+      'https://www.youtube-nocookie.com/embed/' +
+      encodeURIComponent(id) +
+      '?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1&loop=1&playlist=' +
+      encodeURIComponent(id);
+  }
+
   /* ==========================================================
    *  BOOTSTRAP — kick everything off on DOMContentLoaded
    * ======================================================== */
@@ -630,5 +658,6 @@
     initHamburgerMenu();
     initCardTilt();
     initTypeReveal();
+    initHeroYoutube();
   });
 })();
