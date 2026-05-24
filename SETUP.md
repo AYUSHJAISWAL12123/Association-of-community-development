@@ -65,9 +65,13 @@ Open `.env` and fill in:
 MONGODB_URI=mongodb://localhost:27017/acd_volunteers
 EMAIL_USER=your-gmail@gmail.com
 EMAIL_PASS=your-16-character-app-password
+ADMIN_EMAIL=your-gmail@gmail.com
+SITE_URL=http://localhost:3000
 ADMIN_PASSWORD=choose-a-strong-password
 PORT=3000
 ```
+
+`ADMIN_EMAIL` is where **new volunteer application alerts** are sent (defaults to `EMAIL_USER` if omitted).
 
 **How to get Gmail App Password:**
 1. Go to your Google Account → Security
@@ -93,7 +97,7 @@ npm start
 ### Step 7 — Open in browser
 - **Website**: http://localhost:3000
 - **Admin Panel**: http://localhost:3000/admin
-  - Password: whatever you set in ADMIN_PASSWORD (default: admin123)
+  - Password: whatever you set in ADMIN_PASSWORD 
 
 ---
 
@@ -163,9 +167,12 @@ You can add `data-volunteer-open` to ANY button or link to open the modal.
 **"Cannot connect to MongoDB"**
 → Make sure MongoDB is running: `mongod` or check Windows Services
 
-**"Email not sending"**
-→ Double-check your App Password (not your Gmail login password)
-→ Make sure "Less secure app access" or 2FA + App Password is configured
+**"Email not sending" / no email to you or applicant**
+→ Create a `.env` file (copy from `.env.example`) in the project root — the server will not send mail without it
+→ Use a **Gmail App Password** in `EMAIL_PASS`, not your normal Gmail password
+→ Set `ADMIN_EMAIL` to the inbox where you want volunteer form alerts
+→ Restart the server after changing `.env` — on start you should see `✅ Email ready` in the terminal (if you see `❌ Email connection failed`, fix credentials)
+→ Volunteer data is always saved to MongoDB and visible at `/admin` even when email fails
 
 **"Cannot find module"**
 → Run `npm install` again in the project folder

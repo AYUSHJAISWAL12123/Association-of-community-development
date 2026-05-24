@@ -8,6 +8,7 @@ const volunteerRoutes  = require('./routes/volunteerRoutes');
 const adminRoutes      = require('./routes/adminRoutes');
 const donationRoutes   = require('./routes/donationRoutes');   // ← NEW
 const donationCtrl     = require('./controllers/donationController'); // ← NEW
+const { verifyEmailConnection } = require('./utils/mailer');
 
 dotenv.config();
 
@@ -36,6 +37,8 @@ app.set('views', path.join(__dirname, 'views'));
 mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/acd_volunteers')
   .then(() => console.log('✅ MongoDB connected'))
   .catch(err => console.error('❌ MongoDB error:', err));
+
+verifyEmailConnection();
 
 // ─── Routes ──────────────────────────────────────────────────────
 app.use('/volunteer', volunteerRoutes);
