@@ -3,17 +3,47 @@ const express          = require('express');
 const mongoose         = require('mongoose');
 const path             = require('path');
 const dotenv           = require('dotenv');
-const cookieParser     = require('cookie-parser');
+const helmet           = require('helmet');
+const session          = require('express-session');
 const volunteerRoutes  = require('./routes/volunteerRoutes');
 const adminRoutes      = require('./routes/adminRoutes');
-const donationRoutes   = require('./routes/donationRoutes');   // ← NEW
-const donationCtrl     = require('./controllers/donationController'); // ← NEW
+const donationRoutes   = require('./routes/donationRoutes');
+const donationCtrl     = require('./controllers/donationController');
 const { verifyEmailConnection } = require('./utils/mailer');
 
 dotenv.config();
 
+// ─── Startup Validation ──────────────────────────────────────
+// Crash early if required env vars are missing — don't run half-configured.
+const REQUIRED_ENV = ['MONGODB_URI', 'SESSION_SECRET', 'ADMIN_PASSWORD'];
+const missing = REQUIRED_ENV.filter(key => !process.env[key]);
+if (missing.length) {
+  console.error('❌ Missing required environment variables:', missing.join(', '));
+  console.error('   Copy .env.example to .env and fill in all values.');
+  process.exit(1);
+}
+
 const app  = express();
 const PORT = process.env.PORT || 3000;
+
+// ─── Security Headers (Helmet) ───────────────────────────────
+app.use(
+  helmet({
+    contentSecurityPolicy: {
+      directives: {
+        defaultSrc: ["'self'"],
+        scriptSrc: ["'self'"],
+        styleSrc: ["'self'", 'https:', "'unsafe-inline'"],
+        imgSrc: ["'self'", 'data:'],
+        frameSrc: ["'self'", 'https://www.youtube-nocookie.com'],
+        childSrc: ["'self'", 'https://www.youtube-nocookie.com'],
+        objectSrc: ["'none'"],
+        baseUri: ["'self'"],
+        formAction: ["'self'"],
+      },
+    },
+  })
+);
 
 // ─── IMPORTANT: Webhook raw body must come BEFORE express.json() ───
 // The donation router handles /donate/webhook with its own raw parser.
@@ -22,47 +52,49 @@ app.use('/donate/webhook',
   express.raw({ type: 'application/json' })
 );
 
-// ─── Regular Middleware ────────────────────────────────────────────
+// ─── Regular Middleware ────────────────────────────────────────
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 app.use('/uploads', express.static(path.join(__dirname, 'public/uploads')));
 
-// ─── View Engine ──────────────────────────────────────────────────
+// ─── Session (replaces cookie-parser auth) ────────────────────
+app.use(session({
+  secret:            process.env.SESSION_SECRET,
+  resave:            false,
+  saveUninitialized: false,
+  cookie: {
+    httpOnly: true,
+    secure:   process.env.NODE_ENV === 'production',
+    maxAge:   3600000   // 1 hour
+  }
+}));
+
+// ─── View Engine ──────────────────────────────────────────────
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 
-// ─── MongoDB ──────────────────────────────────────────────────────
-mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/acd_volunteers')
+// ─── MongoDB ──────────────────────────────────────────────────
+mongoose.connect(process.env.MONGODB_URI)
   .then(() => console.log('✅ MongoDB connected'))
-  .catch(err => console.error('❌ MongoDB error:', err));
+  .catch(err => {
+    console.error('❌ MongoDB error:', err);
+    process.exit(1);
+  });
 
 verifyEmailConnection();
 
-// ─── Routes ──────────────────────────────────────────────────────
+// ─── Routes ──────────────────────────────────────────────────
 app.use('/volunteer', volunteerRoutes);
 app.use('/admin',     adminRoutes);
-app.use('/donate',    donationRoutes);                         // ← NEW
+app.use('/donate',    donationRoutes);
 
-// Admin: donation history page (add link in your dashboard.ejs)
-// Protected by your existing admin auth middleware in adminRoutes
-// If you want to add it manually:
-app.get('/admin/donations', /* your existing isAdmin middleware, */ donationCtrl.getDonationHistory);
-
-// ─── Home Route ───────────────────────────────────────────────────
+// ─── Home Route ───────────────────────────────────────────────
 app.get('/', (req, res) => {
-  // ── METHOD 6: Hidden URL trigger for admin access ──────────────
-  // Visit: https://yoursite.com/?access=x7k2m9qr  → redirects to /admin
-  const secret = process.env.ADMIN_URL_SECRET || 'x7k2m9qr';
-  if (req.query.access === secret) {
-    return res.redirect('/admin');
-  }
-  // ──────────────────────────────────────────────────────────────
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
-// ─── Start Server ─────────────────────────────────────────────────
+// ─── Start Server ─────────────────────────────────────────────
 app.listen(PORT, () => {
   console.log(`🚀 Server running at http://localhost:${PORT}`);
   console.log(`📋 Admin panel at  http://localhost:${PORT}/admin`);

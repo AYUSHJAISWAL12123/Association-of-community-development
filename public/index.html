@@ -21,7 +21,7 @@
 <div class="rainbow-bar"></div>
 <nav id="mainNav">
   <div class="logo">
-    <img id="ngo-logo" src="./images/Screenshot 2026-04-29 162627.png" alt="ACD Logo" />
+    <img id="ngo-logo" src="./images/gallery-01.png" alt="ACD Logo" />
     <div class="logo-text">
       <span class="top">Association</span>
       <span class="bottom">of Community Development</span>
@@ -73,8 +73,7 @@
     </div>
   </div>
   <div class="hero-visual" style="position:relative;z-index:2;">
-    <!-- Paste your YouTube video ID from: youtube.com/watch?v=YOUR_ID_HERE -->
-    <div class="hero-logo-bg hero-video" data-youtube-id="L97Lwh2wUqU">
+    <div class="hero-logo-bg hero-video" data-youtube-id="4akbJj8QKEI">
       <iframe
         class="hero-youtube"
         title="ACD community impact video"
@@ -237,7 +236,7 @@
 <section class="section mission">
   <div class="mission-grid">
     <div class="mission-img-wrap reveal reveal-left">
-      <img src="./images/Screenshot 2026-04-29 162627.png" alt="ACD Logo" />
+      <img src="./images/gallery-01.png" alt="ACD Logo" />
     </div>
     <div>
       <span class="section-tag tag-teal reveal reveal-right">Our Mission</span>
@@ -328,42 +327,7 @@
   </div>
 </div>
 
-<script>
-  // ── Home page donate section ──────────────────────────────
-  (function () {
-    let selectedAmt = 1000;
-
-    const grid      = document.getElementById('homeAmountGrid');
-    const customInp = document.getElementById('homeCustomAmount');
-    const donateBtn = document.getElementById('homeDonateBtn');
-
-    grid.querySelectorAll('.amount-btn').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        grid.querySelectorAll('.amount-btn').forEach(function (b) { b.classList.remove('active'); });
-        this.classList.add('active');
-        selectedAmt = parseInt(this.dataset.amount);
-        customInp.value = '';
-      });
-    });
-
-    customInp.addEventListener('input', function () {
-      var val = parseInt(this.value);
-      if (val > 0) {
-        grid.querySelectorAll('.amount-btn').forEach(function (b) { b.classList.remove('active'); });
-        selectedAmt = val;
-      }
-    });
-
-    donateBtn.addEventListener('click', function () {
-      var amt = customInp.value ? parseInt(customInp.value) : selectedAmt;
-      if (!amt || amt < 1) {
-        alert('Please select or enter a valid donation amount.');
-        return;
-      }
-      window.location.href = '/donate?amount=' + amt;
-    });
-  })();
-</script>
+<script src="./js/home-donate.js"></script>
 
 <!-- ===========================
      FOOTER

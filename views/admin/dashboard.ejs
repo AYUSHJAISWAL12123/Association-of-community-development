@@ -324,12 +324,12 @@
             <td>
               <div class="action-row">
                 <% if (v.status !== 'Approved') { %>
-                  <button class="btn-approve" onclick="updateStatus('<%= v._id %>', 'Approved', this)">Approve</button>
+                  <button class="btn-approve action-btn" data-action="status" data-id="<%= v._id %>" data-status="Approved">Approve</button>
                 <% } %>
                 <% if (v.status !== 'Rejected') { %>
-                  <button class="btn-reject" onclick="updateStatus('<%= v._id %>', 'Rejected', this)">Reject</button>
+                  <button class="btn-reject action-btn" data-action="status" data-id="<%= v._id %>" data-status="Rejected">Reject</button>
                 <% } %>
-                <button class="btn-delete" onclick="deleteVolunteer('<%= v._id %>', this)">Delete</button>
+                <button class="btn-delete action-btn" data-action="delete" data-id="<%= v._id %>">Delete</button>
               </div>
             </td>
           </tr>
@@ -343,52 +343,7 @@
 <!-- Toast notification -->
 <div id="toast"></div>
 
-<script>
-  function showToast(msg, type = 'success') {
-    const t = document.getElementById('toast');
-    t.textContent = msg;
-    t.className = `show ${type}`;
-    setTimeout(() => { t.className = ''; }, 3500);
-  }
-
-  async function updateStatus(id, status, btn) {
-    try {
-      const res = await fetch(`/admin/volunteer/${id}/status`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ status })
-      });
-      const data = await res.json();
-      if (data.success) {
-        showToast(`Status updated to ${status}`, 'success');
-        setTimeout(() => location.reload(), 800);
-      } else {
-        showToast('Update failed.', 'error');
-      }
-    } catch (e) {
-      showToast('Network error.', 'error');
-    }
-  }
-
-  async function deleteVolunteer(id, btn) {
-    if (!confirm('Are you sure you want to delete this volunteer record? This cannot be undone.')) return;
-    try {
-      const res = await fetch(`/admin/volunteer/${id}`, { method: 'DELETE' });
-      const data = await res.json();
-      if (data.success) {
-        showToast('Volunteer deleted.', 'success');
-        const row = btn.closest('tr');
-        row.style.transition = 'opacity 0.3s';
-        row.style.opacity = '0';
-        setTimeout(() => row.remove(), 300);
-      } else {
-        showToast('Delete failed.', 'error');
-      }
-    } catch (e) {
-      showToast('Network error.', 'error');
-    }
-  }
-</script>
+<script src="/js/admin-dashboard.js"></script>
 
 </body>
 </html>

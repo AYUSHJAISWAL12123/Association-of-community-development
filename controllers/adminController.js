@@ -1,11 +1,23 @@
 /**
  * controllers/adminController.js
  * Handles admin dashboard: listing, filtering, deleting volunteers.
+ *
+ * Security notes:
+ * - Uses express-session (req.session.isAdmin) instead of plain cookies
+ * - Search input is regex-sanitized to prevent ReDoS
+ * - Wrong-password responses have a 500ms delay to slow brute-force
  */
 
 const Volunteer = require('../models/Volunteer');
 const fs        = require('fs');
 const path      = require('path');
+
+/**
+ * Escape special regex characters in a string to prevent ReDoS.
+ */
+function escapeRegex(str) {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
 
 /**
  * GET /admin
@@ -17,15 +29,18 @@ exports.showLogin = (req, res) => {
 
 /**
  * POST /admin/login
- * Simple password-based admin authentication.
+ * Session-based admin authentication.
  */
-exports.handleLogin = (req, res) => {
+exports.handleLogin = async (req, res) => {
   const { password } = req.body;
-  if (password === (process.env.ADMIN_PASSWORD || 'admin123')) {
-    // Store a simple session flag (use express-session for production)
-    res.cookie('adminAuth', 'true', { httpOnly: true, maxAge: 3600000 }); // 1 hour
+
+  if (password === process.env.ADMIN_PASSWORD) {
+    req.session.isAdmin = true;
     return res.redirect('/admin/dashboard');
   }
+
+  // 500ms delay on wrong password to slow brute-force attempts
+  await new Promise(resolve => setTimeout(resolve, 500));
   res.render('admin/login', { error: 'Incorrect password. Please try again.' });
 };
 
@@ -41,7 +56,9 @@ exports.showDashboard = async (req, res) => {
     let query = {};
     if (status && status !== 'all') query.status = status;
     if (search) {
-      const re = new RegExp(search, 'i');
+      // Sanitize search input — escape special regex characters
+      const sanitized = escapeRegex(search);
+      const re = new RegExp(sanitized, 'i');
       query.$or = [{ fullName: re }, { email: re }, { city: re }];
     }
 
@@ -106,8 +123,10 @@ exports.deleteVolunteer = async (req, res) => {
 
 /**
  * GET /admin/logout
+ * Destroys the session and redirects to login.
  */
 exports.logout = (req, res) => {
-  res.clearCookie('adminAuth');
-  res.redirect('/admin');
+  req.session.destroy(() => {
+    res.redirect('/admin');
+  });
 };
