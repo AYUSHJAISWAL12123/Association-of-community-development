@@ -1,0 +1,196 @@
+/* public/css/legal.css */
+
+/* ========================= */
+/* LEGAL HERO (HEADER) */
+/* ========================= */
+
+.legal-hero {
+    position: relative;
+    height: 45vh;
+    min-height: 400px;
+    background: linear-gradient(135deg, rgba(43,143,191,0.15) 0%, rgba(123,76,160,0.1) 50%, rgba(201,79,58,0.1) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 90px;
+    overflow: hidden;
+}
+
+.legal-hero-overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(ellipse at 30% 50%, rgba(43,143,191,0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 70% 30%, rgba(123,76,160,0.1) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 80%, rgba(59,173,138,0.08) 0%, transparent 50%);
+    background-size: 200% 200%;
+    animation: legalHeroGradient 10s ease-in-out infinite alternate;
+}
+
+@keyframes legalHeroGradient {
+    0%   { background-position: 0% 0%; }
+    50%  { background-position: 50% 50%; }
+    100% { background-position: 100% 100%; }
+}
+
+.legal-hero::before {
+    content: "";
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background: rgba(30,167,215,0.12);
+    border-radius: 50%;
+    filter: blur(80px);
+    top: -100px;
+    right: -100px;
+    animation: moveBlob 10s infinite alternate ease-in-out;
+}
+
+.legal-hero::after {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: rgba(201,79,58,0.08);
+    border-radius: 50%;
+    filter: blur(80px);
+    bottom: -50px;
+    left: -100px;
+    animation: moveBlob 12s infinite alternate-reverse ease-in-out;
+}
+
+.legal-hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: #1a1a2e;
+    max-width: 800px;
+    padding: 0 20px;
+}
+
+.legal-hero-tag {
+    letter-spacing: 3px;
+    font-size: 14px;
+    color: #2B8FBF;
+    font-weight: 500;
+    display: inline-block;
+    padding: 6px 16px;
+    background: rgba(43,143,191,0.1);
+    border-radius: 40px;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+}
+
+.legal-hero-content h1 {
+    font-size: 56px;
+    margin: 10px 0 20px;
+    font-family: 'Playfair Display', serif;
+    background: linear-gradient(135deg, #1a1a2e, #2B8FBF, #1a1a2e, #C94F3A, #1a1a2e);
+    background-size: 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shineText 6s linear infinite;
+}
+
+.legal-hero-content p {
+    font-size: 18px;
+    color: #555;
+}
+
+/* ========================= */
+/* LEGAL CONTENT AREA */
+/* ========================= */
+
+.legal-page {
+    padding: 60px 5% 100px;
+    background: linear-gradient(135deg, #fff 0%, #f5fbff 50%, #f0faf6 100%);
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+.legal-page::before {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: rgba(30,167,215,0.06);
+    border-radius: 50%;
+    top: -50px;
+    right: -100px;
+    filter: blur(60px);
+}
+
+.legal-container {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 60px;
+    border-radius: 24px;
+    box-shadow: 0 15px 45px rgba(0,0,0,0.06);
+    border: 1px solid rgba(255,255,255,0.6);
+}
+
+.legal-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: #222;
+    margin-top: 50px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    padding-bottom: 10px;
+}
+
+.legal-content h2:first-child {
+    margin-top: 0;
+}
+
+.legal-content h3 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1.3rem;
+    color: #333;
+    margin-top: 30px;
+    margin-bottom: 15px;
+}
+
+.legal-content p, .legal-content ul, .legal-content li {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1.1rem;
+    line-height: 1.85;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+.legal-content ul {
+    padding-left: 20px;
+}
+
+.legal-content li {
+    margin-bottom: 12px;
+}
+
+.legal-content a {
+    color: #2B8FBF;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.legal-content a:hover {
+    color: #C94F3A;
+}
+
+@media (max-width: 768px) {
+    .legal-hero-content h1 {
+        font-size: 42px;
+    }
+    .legal-container {
+        padding: 40px 25px;
+    }
+}
