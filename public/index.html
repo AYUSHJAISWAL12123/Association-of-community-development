@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="./css/nav-dropdown.css">
 <link rel="stylesheet" href="./css/index.css">
 <link rel="stylesheet" href="./css/volunteer-modal.css">
+<link rel="stylesheet" href="./css/contact-modal.css">
 </head>
 <body>
 
@@ -47,6 +48,7 @@
       </ul>
     </div>
     <a href="./stories.html" class="animated-underline">Stories</a>
+    <a href="#" class="animated-underline" data-contact-open>Contact</a>
     <a href="/donate" class="nav-cta btn-shine">Donate Now</a>
   </div>
 </nav>
@@ -349,14 +351,14 @@
     <h4>Organisation</h4>
     <a href="./about.html">About Us</a>
     <a href="#our-people">Our Team</a>
-    <a href="#" data-volunteer-open>Careers</a>
+    <a href="#" data-contact-open>Contact</a>
   </div>
   <div class="footer-col">
     <h4>Causes</h4>
-    <a href="causes.html#emergency">Emergency Relief</a>
-    <a href="causes.html#education">Children's Education</a>
-    <a href="causes.html#food">Food Distribution</a>
-          </div>
+    <a href="./causes.html#emergency">Emergency Relief</a>
+    <a href="./causes.html#education">Children's Education</a>
+    <a href="./causes.html#food">Food Distribution</a>
+  </div>
   <div class="footer-col">
     <h4>Get Involved</h4>
     <a href="/donate">Donate</a>
@@ -366,7 +368,7 @@
 
 <div class="footer-bottom">
   <p><span id="footer-secret-text">© 2026 Association of Community Development. All rights reserved.</span></p>
-  <p><a href="privacy.html" class="footer-legal-link">Privacy Policy</a> · <a href="terms.html" class="footer-legal-link">Terms of Use</a></p>
+  <p><a href="./privacy.html" class="footer-legal-link">Privacy Policy</a> · <a href="./terms.html" class="footer-legal-link">Terms of Use</a></p>
 </div>
 
 <!-- Hidden admin elements (invisible to users) -->
@@ -484,10 +486,69 @@
   </div>
 </div>
 
+<!-- ===========================
+     CONTACT MODAL
+=========================== -->
+<div class="contact-overlay" id="contactOverlay">
+  <div class="contact-modal">
+    <button class="contact-close" id="contactClose" aria-label="Close contact">✕</button>
+    <div class="contact-header">
+      <span class="contact-tag">📬 Get in Touch</span>
+      <h2>Contact Us</h2>
+      <p>Have questions or want to collaborate? Reach out through any of the channels below.</p>
+    </div>
+    <div class="contact-body">
+      <a class="contact-item" href="mailto:acdindiafoundation@gmail.com">
+        <div class="contact-icon email">📧</div>
+        <div class="contact-info">
+          <span>Email</span>
+          <strong>acdindiafoundation@gmail.com</strong>
+        </div>
+        <span class="contact-arrow">→</span>
+      </a>
+      <div class="contact-divider"></div>
+      <div class="contact-social-label">Follow us on social media</div>
+      <a class="contact-item" href="https://www.instagram.com/acdindiafoundation?utm_source=qr&igsh=MW1oenkwbG1hMW5wOQ==" target="_blank" rel="noopener">
+        <div class="contact-icon instagram">📸</div>
+        <div class="contact-info">
+          <span>Instagram</span>
+          <strong>@acdindiafoundation</strong>
+        </div>
+        <span class="contact-arrow">→</span>
+      </a>
+      <a class="contact-item" href="https://www.facebook.com/share/1GY2gMwwHt/" target="_blank" rel="noopener">
+        <div class="contact-icon facebook">👤</div>
+        <div class="contact-info">
+          <span>Facebook</span>
+          <strong>Association of Community Development</strong>
+        </div>
+        <span class="contact-arrow">→</span>
+      </a>
+      <a class="contact-item" href="https://x.com/Acdtrustindia" target="_blank" rel="noopener">
+        <div class="contact-icon twitter">🐦</div>
+        <div class="contact-info">
+          <span>Twitter / X</span>
+          <strong>@Acdtrustindia</strong>
+        </div>
+        <span class="contact-arrow">→</span>
+      </a>
+      <a class="contact-item" href="https://www.linkedin.com/company/association-of-community-devlopement/" target="_blank" rel="noopener">
+        <div class="contact-icon linkedin">💼</div>
+        <div class="contact-info">
+          <span>LinkedIn</span>
+          <strong>Association of Community Development</strong>
+        </div>
+        <span class="contact-arrow">→</span>
+      </a>
+    </div>
+  </div>
+</div>
+
 <!-- Load scripts at bottom -->
 <script src="./js/youtube-videos.js"></script>
 <script src="./js/nav-dropdown.js"></script>
 <script src="./js/animations.js"></script>
 <script src="./js/volunteer-modal.js"></script>
+<script src="./js/contact-modal.js"></script>
 </body>
 </html>

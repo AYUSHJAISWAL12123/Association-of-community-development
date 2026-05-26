@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="./css/animations.css" />
   <link rel="stylesheet" href="./css/nav-dropdown.css" />
   <link rel="stylesheet" href="./css/gallery.css" />
+  <link rel="stylesheet" href="./css/contact-modal.css">
 </head>
 <body>
   <div class="rainbow-bar"></div>
@@ -42,7 +43,7 @@
         </ul>
       </div>
       <a href="./stories.html" class="animated-underline">Stories</a>
-      <a href="#footer" class="animated-underline">Contact</a>
+      <a href="#" class="animated-underline" data-contact-open>Contact</a>
       <a href="/donate" class="nav-cta btn-shine">Donate Now</a>
     </div>
   </nav>
@@ -73,7 +74,7 @@
     </section>
   </main>
 
-  <footer id="footer">
+  <footer>
     <div>
       <div class="footer-brand-name">Association</div>
       <div class="footer-brand-sub">of Community Development</div>
@@ -88,34 +89,89 @@
     <div class="footer-col">
       <h4>Organisation</h4>
       <a href="./about.html">About Us</a>
-      <a href="#">Our Team</a>
-      <a href="#">Financials</a>
-      <a href="#">Press</a>
-      <a href="#">Careers</a>
+      <a href="./index.html#our-people">Our Team</a>
+      <a href="#" data-contact-open>Contact</a>
     </div>
     <div class="footer-col">
-      <h4>Gallery</h4>
-      <a href="./gallery.html">Images</a>
-      <a href="./gallery-videos.html">Videos</a>
-      <a href="#">Education</a>
-      <a href="#">Healthcare</a>
+      <h4>Causes</h4>
+      <a href="./causes.html#emergency">Emergency Relief</a>
+      <a href="./causes.html#education">Children's Education</a>
+      <a href="./causes.html#food">Food Distribution</a>
     </div>
     <div class="footer-col">
       <h4>Get Involved</h4>
       <a href="/donate">Donate</a>
       <a href="./index.html?volunteer=1">Volunteer</a>
-      <a href="./index.html?volunteer=1">Fundraise</a>
-      <a href="#footer">Contact</a>
     </div>
   </footer>
+
   <div class="footer-bottom">
-    <p>© 2026 Association of Community Development. All rights reserved.</p>
-    <p><a href="privacy.html" class="footer-legal-link">Privacy Policy</a> · <a href="terms.html" class="footer-legal-link">Terms of Use</a></p>
+    <p><span id="footer-secret-text">© 2026 Association of Community Development. All rights reserved.</span></p>
+    <p><a href="./privacy.html" class="footer-legal-link">Privacy Policy</a> · <a href="./terms.html" class="footer-legal-link">Terms of Use</a></p>
+  </div>
+
+  <!-- ===========================
+       CONTACT MODAL
+  =========================== -->
+  <div class="contact-overlay" id="contactOverlay">
+    <div class="contact-modal">
+      <button class="contact-close" id="contactClose" aria-label="Close contact">✕</button>
+      <div class="contact-header">
+        <span class="contact-tag">📬 Get in Touch</span>
+        <h2>Contact Us</h2>
+        <p>Have questions or want to collaborate? Reach out through any of the channels below.</p>
+      </div>
+      <div class="contact-body">
+        <a class="contact-item" href="mailto:acdindiafoundation@gmail.com">
+          <div class="contact-icon email">📧</div>
+          <div class="contact-info">
+            <span>Email</span>
+            <strong>acdindiafoundation@gmail.com</strong>
+          </div>
+          <span class="contact-arrow">→</span>
+        </a>
+        <div class="contact-divider"></div>
+        <div class="contact-social-label">Follow us on social media</div>
+        <a class="contact-item" href="https://www.instagram.com/acdindiafoundation?utm_source=qr&igsh=MW1oenkwbG1hMW5wOQ==" target="_blank" rel="noopener">
+          <div class="contact-icon instagram">📸</div>
+          <div class="contact-info">
+            <span>Instagram</span>
+            <strong>@acdindiafoundation</strong>
+          </div>
+          <span class="contact-arrow">→</span>
+        </a>
+        <a class="contact-item" href="https://www.facebook.com/share/1GY2gMwwHt/" target="_blank" rel="noopener">
+          <div class="contact-icon facebook">👤</div>
+          <div class="contact-info">
+            <span>Facebook</span>
+            <strong>Association of Community Development</strong>
+          </div>
+          <span class="contact-arrow">→</span>
+        </a>
+        <a class="contact-item" href="https://x.com/Acdtrustindia" target="_blank" rel="noopener">
+          <div class="contact-icon twitter">🐦</div>
+          <div class="contact-info">
+            <span>Twitter / X</span>
+            <strong>@Acdtrustindia</strong>
+          </div>
+          <span class="contact-arrow">→</span>
+        </a>
+        <a class="contact-item" href="https://www.linkedin.com/company/association-of-community-devlopement/" target="_blank" rel="noopener">
+          <div class="contact-icon linkedin">💼</div>
+          <div class="contact-info">
+            <span>LinkedIn</span>
+            <strong>Association of Community Development</strong>
+          </div>
+          <span class="contact-arrow">→</span>
+        </a>
+      </div>
+    </div>
   </div>
 
   <script src="./js/youtube-videos.js"></script>
   <script src="./js/nav-dropdown.js"></script>
   <script src="./js/animations.js"></script>
   <script src="./js/gallery-videos.js"></script>
+  <script src="./js/contact-modal.js"></script>
 </body>
 </html>

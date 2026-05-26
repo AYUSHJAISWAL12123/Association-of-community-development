@@ -1,0 +1,336 @@
+/* ===========================
+   CONTACT MODAL
+   Premium glassmorphism popup
+=========================== */
+
+/* Overlay */
+.contact-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+  padding: 20px;
+}
+
+.contact-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Modal box */
+.contact-modal {
+  background: linear-gradient(135deg, #0f0f1e 0%, #1a1a2e 50%, #0f0f1e 100%);
+  border: 1px solid rgba(43, 143, 191, 0.15);
+  border-radius: 24px;
+  max-width: 420px;
+  width: 100%;
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+  transform: scale(0.85) translateY(30px);
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow:
+    0 0 60px rgba(43, 143, 191, 0.1),
+    0 25px 80px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.contact-overlay.active .contact-modal {
+  transform: scale(1) translateY(0);
+}
+
+/* Rainbow accent bar on top */
+.contact-modal::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #2B8FBF, #3BAD8A, #7B4CA0, #C94F3A, #E8892A);
+  background-size: 200% 100%;
+  animation: rainbowSlide 4s linear infinite;
+}
+
+/* Floating glow blob */
+.contact-modal::after {
+  content: '';
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(43, 143, 191, 0.08), transparent 70%);
+  top: -80px;
+  right: -60px;
+  pointer-events: none;
+}
+
+/* Close button */
+.contact-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.03);
+  color: #888;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  z-index: 2;
+}
+
+.contact-close:hover {
+  border-color: rgba(195, 79, 58, 0.5);
+  color: #C94F3A;
+  transform: rotate(90deg);
+  box-shadow: 0 0 15px rgba(195, 79, 58, 0.2);
+}
+
+/* Header area */
+.contact-header {
+  padding: 28px 28px 0;
+  position: relative;
+  z-index: 1;
+}
+
+.contact-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #3BAD8A;
+  background: rgba(59, 173, 138, 0.08);
+  border: 1px solid rgba(59, 173, 138, 0.15);
+  padding: 6px 14px;
+  border-radius: 20px;
+  margin-bottom: 16px;
+}
+
+.contact-header h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: #e8e8e8;
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+.contact-header p {
+  font-size: 14px;
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+/* Content area */
+.contact-body {
+  padding: 16px 28px 28px;
+}
+
+/* Individual contact item */
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  margin-bottom: 12px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.contact-item:hover {
+  background: rgba(43, 143, 191, 0.05);
+  border-color: rgba(43, 143, 191, 0.15);
+  transform: translateX(4px);
+  box-shadow: 0 4px 20px rgba(43, 143, 191, 0.08);
+}
+
+.contact-item:last-child {
+  margin-bottom: 0;
+}
+
+/* Icon circle */
+.contact-icon {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contact-item:hover .contact-icon {
+  transform: scale(1.08);
+}
+
+/* Color variants */
+.contact-icon.email {
+  background: rgba(43, 143, 191, 0.12);
+  border: 1px solid rgba(43, 143, 191, 0.2);
+}
+
+.contact-icon.phone {
+  background: rgba(59, 173, 138, 0.12);
+  border: 1px solid rgba(59, 173, 138, 0.2);
+}
+
+.contact-icon.instagram {
+  background: rgba(195, 79, 58, 0.12);
+  border: 1px solid rgba(195, 79, 58, 0.2);
+}
+
+.contact-icon.facebook {
+  background: rgba(66, 103, 178, 0.12);
+  border: 1px solid rgba(66, 103, 178, 0.2);
+}
+
+.contact-icon.twitter {
+  background: rgba(29, 161, 242, 0.12);
+  border: 1px solid rgba(29, 161, 242, 0.2);
+}
+
+.contact-icon.linkedin {
+  background: rgba(123, 76, 160, 0.12);
+  border: 1px solid rgba(123, 76, 160, 0.2);
+}
+
+/* Contact text */
+.contact-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.contact-info span {
+  display: block;
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #555;
+  margin-bottom: 4px;
+}
+
+.contact-info strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: #ccc;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Arrow indicator */
+.contact-arrow {
+  color: #444;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.contact-item:hover .contact-arrow {
+  color: #2B8FBF;
+  transform: translateX(3px);
+}
+
+/* Divider */
+.contact-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.06), transparent);
+  margin: 20px 0;
+}
+
+/* Social media section header */
+.contact-social-label {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #555;
+  margin-bottom: 14px;
+  padding-left: 4px;
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+@media (max-width: 768px) {
+  .contact-modal {
+    max-width: 100%;
+    border-radius: 20px;
+  }
+
+  .contact-header {
+    padding: 32px 24px 0;
+  }
+
+  .contact-body {
+    padding: 20px 24px 28px;
+  }
+
+  .contact-header h2 {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact-overlay {
+    padding: 12px;
+    align-items: flex-end;
+  }
+
+  .contact-modal {
+    border-radius: 20px 20px 0 0;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  .contact-header {
+    padding: 28px 20px 0;
+  }
+
+  .contact-body {
+    padding: 16px 20px 24px;
+  }
+
+  .contact-header h2 {
+    font-size: 22px;
+  }
+
+  .contact-item {
+    padding: 14px 14px;
+    gap: 12px;
+  }
+
+  .contact-icon {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    font-size: 18px;
+  }
+
+  .contact-info strong {
+    font-size: 13px;
+  }
+}
