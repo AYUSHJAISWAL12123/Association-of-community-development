@@ -12,6 +12,7 @@ const donationCtrl     = require('./controllers/donationController');
 const { verifyEmailConnection } = require('./utils/mailer');
 
 dotenv.config();
+app.set('trust proxy', 1);
 
 // ─── Startup Validation ──────────────────────────────────────
 // Crash early if required env vars are missing — don't run half-configured.
