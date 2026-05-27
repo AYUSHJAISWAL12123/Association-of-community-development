@@ -12,7 +12,6 @@ const donationCtrl     = require('./controllers/donationController');
 const { verifyEmailConnection } = require('./utils/mailer');
 
 dotenv.config();
-app.set('trust proxy', 1);
 
 // ─── Startup Validation ──────────────────────────────────────
 // Crash early if required env vars are missing — don't run half-configured.
@@ -27,6 +26,7 @@ if (missing.length) {
 const app  = express();
 const PORT = process.env.PORT || 3000;
 
+app.set('trust proxy', 1);
 // ─── Security Headers (Helmet) ───────────────────────────────
 app.use(
   helmet({
