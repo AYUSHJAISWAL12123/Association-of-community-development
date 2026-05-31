@@ -3,6 +3,8 @@ const express          = require('express');
 const mongoose         = require('mongoose');
 const path             = require('path');
 const dotenv           = require('dotenv');
+dotenv.config();  // ← MUST run before any module that reads process.env
+
 const helmet           = require('helmet');
 const session          = require('express-session');
 const volunteerRoutes  = require('./routes/volunteerRoutes');
@@ -10,8 +12,6 @@ const adminRoutes      = require('./routes/adminRoutes');
 const donationRoutes   = require('./routes/donationRoutes');
 const donationCtrl     = require('./controllers/donationController');
 const { verifyEmailConnection } = require('./utils/mailer');
-
-dotenv.config();
 
 // ─── Startup Validation ──────────────────────────────────────
 // Crash early if required env vars are missing — don't run half-configured.
@@ -33,25 +33,28 @@ app.use(
     contentSecurityPolicy: {
       directives: {
         defaultSrc: ["'self'"],
-        scriptSrc: ["'self'"],
-        styleSrc: ["'self'", 'https:', "'unsafe-inline'"],
-        imgSrc: ["'self'", 'data:'],
-        frameSrc: ["'self'", 'https://www.youtube-nocookie.com'],
-        childSrc: ["'self'", 'https://www.youtube-nocookie.com'],
-        objectSrc: ["'none'"],
-        baseUri: ["'self'"],
-        formAction: ["'self'"],
+        scriptSrc:  ["'self'", "'unsafe-inline'", "'unsafe-eval'", "https://checkout.razorpay.com", "https://cdn.jsdelivr.net", "https://cdn.razorpay.com", "https://*.razorpay.com"],
+        scriptSrcAttr: ["'unsafe-inline'"],
+        styleSrc:   ["'self'", "https:", "'unsafe-inline'"],
+        fontSrc:    ["'self'", "https://cdn.jsdelivr.net", "https://fonts.gstatic.com", "https://*.razorpay.com", "data:"],
+        imgSrc:     ["'self'", "data:", "https:", "blob:"],
+        frameSrc:   ["'self'", "https://www.youtube-nocookie.com", "https://*.razorpay.com", "https://checkout.razorpay.com", "https://api.razorpay.com"],
+        childSrc:   ["'self'", "https://*.razorpay.com", "https://checkout.razorpay.com", "blob:"],
+        workerSrc:  ["'self'", "blob:"],
+        connectSrc: ["'self'", "https://cdn.jsdelivr.net", "https://*.razorpay.com", "https://api.razorpay.com", "https://lumberjack.razorpay.com", "https://lumberjack-cx.razorpay.com", "https://api.qrserver.com", "wss://*.razorpay.com"],
+        objectSrc:  ["'none'"],
+        baseUri:    ["'self'"],
+        formAction: ["'self'", "https://*.razorpay.com"],
       },
     },
   })
 );
 
-// ─── IMPORTANT: Webhook raw body must come BEFORE express.json() ───
-// The donation router handles /donate/webhook with its own raw parser.
-// Mount donation routes first so the raw middleware applies correctly.
-app.use('/donate/webhook',
-  express.raw({ type: 'application/json' })
-);
+// ─── NOTE: Webhook raw body parsing ───────────────────────────
+// The donation router at /donate/webhook handles its own raw body
+// parsing via express.raw() in donationRoutes.js.
+// Do NOT add another express.raw() here — it would consume the body
+// before the route handler can process it.
 
 // ─── Regular Middleware ────────────────────────────────────────
 app.use(express.json());
@@ -75,13 +78,18 @@ app.use(session({
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 
-// ─── MongoDB ──────────────────────────────────────────────────
+// ─── MongoDB ──────────────────────────────────────────────
 mongoose.connect(process.env.MONGODB_URI)
   .then(() => console.log('✅ MongoDB connected'))
   .catch(err => {
-    console.error('❌ MongoDB error:', err);
-    process.exit(1);
+    console.error('❌ MongoDB initial connection error:', err.message);
+    console.error('   The server will keep running and retry automatically.');
+    console.error('   Donations will fail until MongoDB is reachable.');
   });
+
+// Log reconnection events
+mongoose.connection.on('connected', () => console.log('✅ MongoDB reconnected'));
+mongoose.connection.on('error', err => console.error('❌ MongoDB error:', err.message));
 
 verifyEmailConnection();
 

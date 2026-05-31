@@ -18,16 +18,21 @@ router.post('/verify-payment',   ctrl.verifyPayment);      // POST /donate/verif
 router.get('/success',           ctrl.getSuccess);         // GET  /donate/success
 router.get('/failure',           ctrl.getFailure);         // GET  /donate/failure
 
-// ── Razorpay webhook (raw body needed) ─────────────────────
-// IMPORTANT: Add this BEFORE express.json() in server.js or use
-// express.raw() on this specific route:
+// ── Razorpay webhook (raw body needed for HMAC verification) ──
+// We need the raw request body string for signature verification.
+// Since express.json() may have already parsed the body, we store
+// the raw body string on req.rawBody for the controller to use.
 router.post(
   '/webhook',
   express.raw({ type: 'application/json' }),
   (req, res, next) => {
-    // Parse raw body back to object for webhook handler
     if (Buffer.isBuffer(req.body)) {
-      try { req.body = JSON.parse(req.body.toString()); } catch (e) { /**/ }
+      // express.raw() captured the body — store raw string, then parse
+      req.rawBody = req.body.toString();
+      try { req.body = JSON.parse(req.rawBody); } catch (e) { /**/ }
+    } else if (typeof req.body === 'object' && req.body !== null) {
+      // express.json() already parsed it — reconstruct raw string
+      req.rawBody = JSON.stringify(req.body);
     }
     next();
   },

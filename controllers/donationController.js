@@ -11,6 +11,7 @@ const nodemailer  = require('nodemailer');
 const Donation    = require('../models/Donation');
 
 // ── Razorpay instance ──────────────────────────────────────
+let razorpay;
 if (
     process.env.RAZORPAY_KEY_ID &&
     process.env.RAZORPAY_KEY_SECRET
@@ -20,9 +21,9 @@ if (
         key_secret: process.env.RAZORPAY_KEY_SECRET
     });
 
-    console.log("Razorpay initialized");
+    console.log("✅ Razorpay initialized");
 } else {
-    console.log("Razorpay keys not added yet.");
+    console.warn("⚠️  Razorpay keys not added yet — donations will not work.");
 }
 
 // ── Nodemailer transporter ─────────────────────────────────
@@ -53,6 +54,12 @@ exports.getDonationPage = (req, res) => {
 ───────────────────────────────────────────────────────── */
 exports.createOrder = async (req, res) => {
   try {
+    // ── Guard: Razorpay must be initialized ───────────────
+    if (!razorpay) {
+      console.error('createOrder error: Razorpay SDK not initialized — check RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET in .env');
+      return res.status(503).json({ success: false, message: 'Payment service unavailable. Please contact the administrator.' });
+    }
+
     const { amount, donorName, email, mobile, message } = req.body;
 
     // ── Basic server-side validation ──────────────────────
@@ -133,19 +140,25 @@ exports.verifyPayment = async (req, res) => {
     }
 
     // ── Fetch payment details from Razorpay ───────────────
-    const paymentDetails = await razorpay.payments.fetch(razorpay_payment_id);
+    let paymentMethod = 'unknown';
+    try {
+      const paymentDetails = await razorpay.payments.fetch(razorpay_payment_id);
+      paymentMethod = paymentDetails.method || 'unknown';
+    } catch (fetchErr) {
+      console.warn('Could not fetch payment details (non-critical):', fetchErr.message);
+    }
 
-    // ── Update donation record ────────────────────────────
-    const donation = await Donation.findByIdAndUpdate(
-      donationId,
-      {
-        razorpayPaymentId: razorpay_payment_id,
-        razorpaySignature: razorpay_signature,
-        status:            'success',
-        paymentMethod:     paymentDetails.method || 'unknown'
-      },
-      { new: true }
-    );
+    // ── Update donation record using .save() so pre-save
+    //    middleware runs and generates receiptNumber ────────
+    const donation = await Donation.findById(donationId);
+    if (!donation) {
+      return res.redirect('/donate/failure?reason=donation_not_found');
+    }
+    donation.razorpayPaymentId = razorpay_payment_id;
+    donation.razorpaySignature = razorpay_signature;
+    donation.status            = 'success';
+    donation.paymentMethod     = paymentMethod;
+    await donation.save();  // triggers pre('save') → generates receiptNumber
 
     // ── Send confirmation email ───────────────────────────
     try {
@@ -201,7 +214,9 @@ exports.webhook = async (req, res) => {
     if (!webhookSecret) return res.status(400).send('Webhook secret not configured');
 
     const signature     = req.headers['x-razorpay-signature'];
-    const body          = JSON.stringify(req.body);
+    // Use the raw body string preserved by the route middleware for
+    // accurate HMAC verification (JSON.stringify may reorder keys).
+    const body          = req.rawBody || JSON.stringify(req.body);
     const expectedSig   = crypto
       .createHmac('sha256', webhookSecret)
       .update(body)
