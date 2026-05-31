@@ -1048,18 +1048,20 @@
     color: #7dd8c8;
     transform: translateX(4px);
   }
-  .social-row { display: flex; gap: 10px; margin-top: 24px; }
+  .social-row { display: flex; gap: 12px; margin-top: 24px; }
   .s-btn {
-    width: 36px; height: 36px; border-radius: 50%;
+    width: 40px; height: 40px; border-radius: 50%;
     border: 1px solid #2a2a3e;
     display: flex; align-items: center; justify-content: center;
-    cursor: pointer; font-size: 12px; font-family: monospace;
+    cursor: pointer;
     background: transparent; color: #666;
     transition: all 0.3s ease; text-decoration: none;
   }
+  .s-btn svg { width: 16px; height: 16px; }
   .s-btn:hover {
     border-color: #2B8FBF;
     color: #7dd8c8;
+    background: rgba(43, 143, 191, 0.08);
     transform: translateY(-3px);
     box-shadow: 0 6px 20px rgba(43, 143, 191, 0.2);
   }

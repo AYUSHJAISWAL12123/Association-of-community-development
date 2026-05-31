@@ -447,7 +447,7 @@ footer {
 
 .social-row {
   display: flex;
-  gap: 10px;
+  gap: 12px;
   margin-top: 24px;
 }
 
@@ -459,18 +459,19 @@ footer {
   color: #666;
   cursor: pointer;
   display: flex;
-  font-family: monospace;
-  font-size: 12px;
-  height: 36px;
+  height: 40px;
   justify-content: center;
   text-decoration: none;
   transition: all 0.3s ease;
-  width: 36px;
+  width: 40px;
 }
+
+.s-btn svg { width: 16px; height: 16px; }
 
 .s-btn:hover {
   border-color: var(--teal);
   color: #7dd8c8;
+  background: rgba(43, 143, 191, 0.08);
   transform: translateY(-3px);
   box-shadow: 0 6px 20px rgba(43, 143, 191, 0.2);
 }
