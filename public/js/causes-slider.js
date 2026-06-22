@@ -4,13 +4,18 @@ document.addEventListener('DOMContentLoaded', () => {
   
   if (!slider || !dots.length) return;
 
+  function getSlideStep() {
+    const card = slider.querySelector('.cause-card');
+    if (!card) return slider.clientWidth;
+    const gap = parseFloat(getComputedStyle(slider).gap) || 0;
+    return card.offsetWidth + gap;
+  }
+
   // Update dots based on scroll position
   slider.addEventListener('scroll', () => {
-    // Determine which card is most visible
     const scrollLeft = slider.scrollLeft;
-    const cardWidth = slider.clientWidth;
-    // Calculate index based on scroll position
-    const activeIndex = Math.round(scrollLeft / cardWidth);
+    const slideStep = getSlideStep();
+    const activeIndex = Math.round(scrollLeft / slideStep);
     
     dots.forEach((dot, index) => {
       if (index === activeIndex) {
@@ -24,10 +29,9 @@ document.addEventListener('DOMContentLoaded', () => {
   // Click dot to scroll
   dots.forEach(dot => {
     dot.addEventListener('click', () => {
-      const slideIndex = parseInt(dot.getAttribute('data-slide'));
-      const cardWidth = slider.clientWidth;
+      const slideIndex = parseInt(dot.getAttribute('data-slide'), 10);
       slider.scrollTo({
-        left: slideIndex * cardWidth,
+        left: slideIndex * getSlideStep(),
         behavior: 'smooth'
       });
     });
@@ -36,12 +40,11 @@ document.addEventListener('DOMContentLoaded', () => {
   // Auto-slide every 5 seconds (optional, but good for visibility)
   let autoSlideInterval = setInterval(() => {
     if (window.innerWidth <= 768) {
-      let currentScroll = slider.scrollLeft;
-      const cardWidth = slider.clientWidth;
-      let currentIndex = Math.round(currentScroll / cardWidth);
-      let nextIndex = (currentIndex + 1) % dots.length;
+      const slideStep = getSlideStep();
+      const currentIndex = Math.round(slider.scrollLeft / slideStep);
+      const nextIndex = (currentIndex + 1) % dots.length;
       slider.scrollTo({
-        left: nextIndex * cardWidth,
+        left: nextIndex * slideStep,
         behavior: 'smooth'
       });
     }

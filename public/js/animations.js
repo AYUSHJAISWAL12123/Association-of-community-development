@@ -493,6 +493,20 @@
       toggleMenu();
     });
 
+    document.addEventListener('click', function (e) {
+      if (!document.body.classList.contains('nav-open')) return;
+      var navLinksEl = document.getElementById('navLinks');
+      var donateBtn = document.querySelector('.navbar > .donate-btn');
+      if (
+        navLinksEl &&
+        !navLinksEl.contains(e.target) &&
+        !hamburger.contains(e.target) &&
+        !(donateBtn && donateBtn.contains(e.target))
+      ) {
+        closeMenu();
+      }
+    });
+
     // Close on Escape key.
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && document.body.classList.contains('nav-open')) {
@@ -501,9 +515,24 @@
     });
 
     // Close when clicking a nav link (mobile UX convenience).
-    var navLinks = document.querySelectorAll('nav a');
+    var navLinks = document.querySelectorAll('nav a, .navbar a, .nav-links a, .nav-dropdown-menu a, .nav-dropdown-toggle');
     navLinks.forEach(function (link) {
       link.addEventListener('click', function () {
+        if (document.body.classList.contains('nav-open') && !link.classList.contains('nav-dropdown-toggle')) {
+          closeMenu();
+        }
+      });
+    });
+
+    document.querySelectorAll('.nav-dropdown-toggle').forEach(function (toggle) {
+      toggle.addEventListener('click', function (e) {
+        e.stopPropagation();
+      });
+    });
+
+    // Close when clicking donate button in mobile drawer.
+    document.querySelectorAll('.navbar > .donate-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
         if (document.body.classList.contains('nav-open')) {
           closeMenu();
         }
