@@ -147,42 +147,49 @@
     </div>
     <p class="sub">Every donation goes directly to the people and programs that need it most — no overhead, all heart.</p>
   </div>
-  <div class="causes-grid">
-    <div class="cause-card card-tilt reveal reveal-up stagger-1">
-      <div class="cause-img coral-g">
-        <div class="c-icon">🚨</div>
-        <span class="cause-badge">Emergency</span>
-      </div>
-      <div class="cause-body">
-        <h3>Emergency Relief</h3>
-        <p>Providing immediate assistance to communities affected by natural disasters and emergencies.</p>
-        <div class="progress-bar"><div class="progress-fill pf-coral" style="width:74%"></div></div>
-        <div class="cause-meta"><span><strong>₹18.4k</strong> raised</span><span>74% of goal</span></div>
-      </div>
+  <div class="causes-slider-wrap">
+    <div class="causes-slider" id="causesSlider">
+      <a href="./child-education.html" class="cause-card card-tilt reveal reveal-up stagger-1">
+        <div class="cause-img teal-g">
+          <div class="c-icon">📚</div>
+          <span class="cause-badge">Children Education</span>
+        </div>
+        <div class="cause-body">
+          <h3>Rural School Access</h3>
+          <p>Building providing materials for 800 children in rural districts.</p>
+          <div class="progress-bar"><div class="progress-fill pf-teal" style="width:58%"></div></div>
+          <div class="cause-meta"><span><strong>₹9.6k</strong> raised</span><span>58% of goal</span></div>
+        </div>
+      </a>
+      <a href="./food-support.html" class="cause-card card-tilt reveal reveal-up stagger-2">
+        <div class="cause-img purple-g">
+          <div class="c-icon">🍲</div>
+          <span class="cause-badge">Food Distribution</span>
+        </div>
+        <div class="cause-body">
+          <h3>Food Security</h3>
+          <p>Providing nutritious meals to undernourished children and families in rural areas.</p>
+          <div class="progress-bar"><div class="progress-fill pf-purple" style="width:89%"></div></div>
+          <div class="cause-meta"><span><strong>₹2.1k</strong> raised</span><span>89% of goal</span></div>
+        </div>
+      </a>
+      <a href="./emergency-relief.html" class="cause-card card-tilt reveal reveal-up stagger-3">
+        <div class="cause-img coral-g">
+          <div class="c-icon">🚨</div>
+          <span class="cause-badge">Emergency</span>
+        </div>
+        <div class="cause-body">
+          <h3>Emergency Relief</h3>
+          <p>Providing immediate assistance to communities affected by natural disasters and emergencies.</p>
+          <div class="progress-bar"><div class="progress-fill pf-coral" style="width:74%"></div></div>
+          <div class="cause-meta"><span><strong>₹18.4k</strong> raised</span><span>74% of goal</span></div>
+        </div>
+      </a>
     </div>
-    <div class="cause-card card-tilt reveal reveal-up stagger-2">
-      <div class="cause-img teal-g">
-        <div class="c-icon">📚</div>
-        <span class="cause-badge">Children Education</span>
-      </div>
-      <div class="cause-body">
-        <h3>Rural School Access</h3>
-        <p>Building providing materials for 8,00 children in rural districts.</p>
-        <div class="progress-bar"><div class="progress-fill pf-teal" style="width:58%"></div></div>
-        <div class="cause-meta"><span><strong>₹9.6k</strong> raised</span><span>58% of goal</span></div>
-      </div>
-    </div>
-    <div class="cause-card card-tilt reveal reveal-up stagger-3">
-      <div class="cause-img purple-g">
-        <div class="c-icon">🍲</div>
-        <span class="cause-badge">Food Distribution</span>
-      </div>
-      <div class="cause-body">
-        <h3>Food Security</h3>
-        <p>Providing nutritious meals to undernourished children and families in rural areas.</p>
-        <div class="progress-bar"><div class="progress-fill pf-purple" style="width:89%"></div></div>
-        <div class="cause-meta"><span><strong>₹2.1k</strong> raised</span><span>89% of goal</span></div>
-      </div>
+    <div class="causes-dots" id="causesDots">
+      <button class="causes-dot active" data-slide="0"></button>
+      <button class="causes-dot" data-slide="1"></button>
+      <button class="causes-dot" data-slide="2"></button>
     </div>
   </div>
 </section>
@@ -245,40 +252,36 @@
 <!-- ===========================
      MISSION
 =========================== -->
-<section class="section mission">
-  <div class="mission-grid">
-    <div class="mission-img-wrap reveal reveal-left">
-      <img src="./images/gallery-01.png" alt="ACD Logo" />
-    </div>
-    <div>
-      <span class="section-tag tag-teal reveal reveal-right">Our Mission</span>
-      <h2 class="reveal reveal-right">Why we do<br>what we do</h2>
-      <p class="sub reveal reveal-right">Every person deserves dignity, opportunity, and a healthy community. ACD was founded on that belief — and we've never looked back.</p>
-      <div class="mission-features">
-        <div class="feature reveal reveal-right stagger-1">
-          <div class="f-dot d1">🤝</div>
-          <div class="f-body">
-            <h4>Community-first approach</h4>
-            <p>We work with local leaders and communities — not around them — to drive lasting change.</p>
-          </div>
-        </div>
-        <div class="feature reveal reveal-right stagger-2">
-          <div class="f-dot d2">📊</div>
-          <div class="f-body">
-            <h4>Radical transparency</h4>
-            <p>Every rupee is tracked and reported. You'll always know exactly how your donation is used.</p>
-          </div>
-        </div>
-        <div class="feature reveal reveal-right stagger-3">
-          <div class="f-dot d3">🌍</div>
-          <div class="f-body">
-            <h4>National reach, local impact</h4>
-            <p>48 districts. One mission. Hyperlocal teams embedded in the communities they serve.</p>
-          </div>
+<section class="section mission" style="background: url('./images/children-waving.jpg') center/cover no-repeat; position: relative;">
+  <div class="mission-overlay"></div>
+  <div class="mission-content-panel">
+    <span class="section-tag tag-teal reveal reveal-right">Our Mission</span>
+    <h2 class="reveal reveal-right">Why we do<br>what we do</h2>
+    <p class="sub reveal reveal-right">Every person deserves dignity, opportunity, and a healthy community. ACD was founded on that belief — and we've never looked back.</p>
+    <div class="mission-features">
+      <div class="feature reveal reveal-right stagger-1">
+        <div class="f-dot d1">🤝</div>
+        <div class="f-body">
+          <h4>Community-first approach</h4>
+          <p>We work with local leaders and communities — not around them — to drive lasting change.</p>
         </div>
       </div>
-      <button class="btn-primary btn-magnetic btn-shine reveal reveal-right" style="margin-top:32px;" data-volunteer-open>Join Our Team →</button>
+      <div class="feature reveal reveal-right stagger-2">
+        <div class="f-dot d2">📊</div>
+        <div class="f-body">
+          <h4>Radical transparency</h4>
+          <p>Every rupee is tracked and reported. You'll always know exactly how your donation is used.</p>
+        </div>
+      </div>
+      <div class="feature reveal reveal-right stagger-3">
+        <div class="f-dot d3">🌍</div>
+        <div class="f-body">
+          <h4>National reach, local impact</h4>
+          <p>48 districts. One mission. Hyperlocal teams embedded in the communities they serve.</p>
+        </div>
+      </div>
     </div>
+    <button class="btn-primary btn-magnetic btn-shine reveal reveal-right" style="margin-top:32px;" data-volunteer-open>Join Our Team →</button>
   </div>
 </section>
 
@@ -574,6 +577,7 @@
 <script src="./js/youtube-videos.js"></script>
 <script src="./js/nav-dropdown.js"></script>
 <script src="./js/animations.js"></script>
+<script src="./js/causes-slider.js"></script>
 <script src="./js/volunteer-modal.js"></script>
 <script src="./js/contact-modal.js"></script>
 </body>
