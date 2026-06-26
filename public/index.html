@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="./css/nav-mobile.css">
 <link rel="stylesheet" href="./css/layout-mobile.css">
 <link rel="stylesheet" href="./css/contact-modal.css">
+<link rel="stylesheet" href="./css/cause-donate-slider.css">
 </head>
 <body>
 
@@ -80,6 +81,7 @@
     <div class="hero-btns hero-animate-3">
       <a href="#causes" class="btn-primary btn-magnetic btn-shine">Explore Our Work</a>
       <button class="btn-outline btn-magnetic" data-volunteer-open>Become a Volunteer</button>
+      <a href="/donate" class="btn-donate-hero btn-magnetic btn-shine">❤ Help Underprivileged</a>
     </div>
     <div class="scroll-indicator hero-animate-3">
       <span>Scroll to explore</span>
@@ -139,6 +141,82 @@
 </div>
 
 <!-- ===========================
+     CAUSE DONATION SLIDER (CRY-style)
+=========================== -->
+<section class="cause-donate-slider" id="causeSliderSection">
+  <div class="cds-layout">
+
+    <!-- LEFT: Text + Donate CTA -->
+    <div class="cds-left">
+      <h2 class="cds-heading">How do you want to <em>help children</em> today?</h2>
+      <p class="cds-para">Your smallest contribution makes a big difference to children's lives. We count on the generosity of people like you to be able to create real change for India's children!</p>
+      <a href="/donate" class="cds-donate-btn btn-shine">❤ Donate For Happier Childhoods!</a>
+    </div>
+
+    <!-- RIGHT: Card Carousel -->
+    <div class="cds-right">
+      <button class="cds-arrow cds-prev" id="cdsPrev" aria-label="Previous slide">‹</button>
+      <button class="cds-arrow cds-next" id="cdsNext" aria-label="Next slide">›</button>
+
+      <div class="cds-track" id="cdsTrack">
+
+        <a href="/donate" class="cds-card">
+          <div class="cds-card-img">
+            <img src="./images/cause-slide-education.png" alt="Send Children Back to School" />
+          </div>
+          <div class="cds-card-body">
+            <h3 class="cds-card-title">SEND CHILDREN BACK TO SCHOOL</h3>
+            <p class="cds-card-desc">If not now they might never return</p>
+          </div>
+        </a>
+
+        <a href="/donate" class="cds-card">
+          <div class="cds-card-img">
+            <img src="./images/cause-slide-hunger.png" alt="Help Underprivileged Mothers" />
+          </div>
+          <div class="cds-card-body">
+            <h3 class="cds-card-title">HELP UNDERPRIVILEGED MOTHERS</h3>
+            <p class="cds-card-desc">Provide them the nutritional care</p>
+          </div>
+        </a>
+
+        <a href="/donate" class="cds-card">
+          <div class="cds-card-img">
+            <img src="./images/cause-slide-labour.png" alt="Stop Child Labour" />
+          </div>
+          <div class="cds-card-body">
+            <h3 class="cds-card-title">STOP CHILD LABOUR</h3>
+            <p class="cds-card-desc">Help children go to school instead</p>
+          </div>
+        </a>
+
+        <a href="/donate" class="cds-card">
+          <div class="cds-card-img">
+            <img src="./images/cause-slide-emergency.png" alt="Emergency Help" />
+          </div>
+          <div class="cds-card-body">
+            <h3 class="cds-card-title">EMERGENCY HELP FOR CHILDREN</h3>
+            <p class="cds-card-desc">Provide immediate relief to children in crisis</p>
+          </div>
+        </a>
+
+        <a href="/donate" class="cds-card">
+          <div class="cds-card-img">
+            <img src="./images/cause-slide-tax.png" alt="Save Tax on Your Donation" />
+          </div>
+          <div class="cds-card-body">
+            <h3 class="cds-card-title">SAVE TAX ON YOUR DONATION</h3>
+            <p class="cds-card-desc">Get tax benefits under Section 80G on every donation</p>
+          </div>
+        </a>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===========================
      CAUSES
 =========================== -->
 <section class="section causes" id="causes">
@@ -150,8 +228,10 @@
     <p class="sub">We work relentlessly to ensure that every child enjoys their right to education, health, safety, and protection.</p>
   </div>
   <div class="causes-slider-wrap">
+    <button class="causes-arrow causes-arrow-prev" id="causesArrowPrev" aria-label="Previous cause">‹</button>
+    <button class="causes-arrow causes-arrow-next" id="causesArrowNext" aria-label="Next cause">›</button>
     <div class="causes-slider" id="causesSlider">
-      <a href="./child-education.html" class="cause-card card-tilt reveal reveal-up stagger-1">
+      <div class="cause-card card-tilt reveal reveal-up stagger-1">
         <div class="cause-img teal-g">
           <div class="c-icon">📚</div>
           <span class="cause-badge">Children Education</span>
@@ -161,9 +241,10 @@
           <p>Ensuring that children go to school and complete their education without discrimination.</p>
           <div class="progress-bar"><div class="progress-fill pf-teal" style="width:58%"></div></div>
           <div class="cause-meta"><span><strong>₹9.6k</strong> raised</span><span>58% of goal</span></div>
+          <a href="./child-education.html" class="cause-know-more">Know More <span class="know-more-arrow">→</span></a>
         </div>
-      </a>
-      <a href="./food-support.html" class="cause-card card-tilt reveal reveal-up stagger-2">
+      </div>
+      <div class="cause-card card-tilt reveal reveal-up stagger-2">
         <div class="cause-img purple-g">
           <div class="c-icon">🍲</div>
           <span class="cause-badge">Food Distribution</span>
@@ -173,9 +254,10 @@
           <p>Increasing access to essential healthcare, proper nutrition, and combating malnutrition.</p>
           <div class="progress-bar"><div class="progress-fill pf-purple" style="width:89%"></div></div>
           <div class="cause-meta"><span><strong>₹2.1k</strong> raised</span><span>89% of goal</span></div>
+          <a href="./food-support.html" class="cause-know-more">Know More <span class="know-more-arrow">→</span></a>
         </div>
-      </a>
-      <a href="./emergency-relief.html" class="cause-card card-tilt reveal reveal-up stagger-3">
+      </div>
+      <div class="cause-card card-tilt reveal reveal-up stagger-3">
         <div class="cause-img coral-g">
           <div class="c-icon">🚨</div>
           <span class="cause-badge">Emergency</span>
@@ -185,8 +267,9 @@
           <p>Addressing critical issues like child labour, trafficking, and abuse to create a secure environment.</p>
           <div class="progress-bar"><div class="progress-fill pf-coral" style="width:74%"></div></div>
           <div class="cause-meta"><span><strong>₹18.4k</strong> raised</span><span>74% of goal</span></div>
+          <a href="./emergency-relief.html" class="cause-know-more">Know More <span class="know-more-arrow">→</span></a>
         </div>
-      </a>
+      </div>
     </div>
     <div class="causes-dots" id="causesDots">
       <button class="causes-dot active" data-slide="0"></button>
@@ -580,6 +663,7 @@
 <script src="./js/nav-dropdown.js"></script>
 <script src="./js/animations.js"></script>
 <script src="./js/causes-slider.js"></script>
+<script src="./js/cause-donate-slider.js"></script>
 <script src="./js/volunteer-modal.js"></script>
 <script src="./js/contact-modal.js"></script>
 </body>

@@ -1,6 +1,8 @@
 document.addEventListener('DOMContentLoaded', () => {
   const slider = document.getElementById('causesSlider');
   const dots = document.querySelectorAll('.causes-dot');
+  const prevBtn = document.getElementById('causesArrowPrev');
+  const nextBtn = document.getElementById('causesArrowNext');
   
   if (!slider || !dots.length) return;
 
@@ -11,18 +13,25 @@ document.addEventListener('DOMContentLoaded', () => {
     return card.offsetWidth + gap;
   }
 
+  function getCurrentIndex() {
+    return Math.round(slider.scrollLeft / getSlideStep());
+  }
+
+  function goTo(index) {
+    const total = dots.length;
+    if (index < 0) index = total - 1;
+    if (index >= total) index = 0;
+    slider.scrollTo({
+      left: index * getSlideStep(),
+      behavior: 'smooth'
+    });
+  }
+
   // Update dots based on scroll position
   slider.addEventListener('scroll', () => {
-    const scrollLeft = slider.scrollLeft;
-    const slideStep = getSlideStep();
-    const activeIndex = Math.round(scrollLeft / slideStep);
-    
+    const activeIndex = getCurrentIndex();
     dots.forEach((dot, index) => {
-      if (index === activeIndex) {
-        dot.classList.add('active');
-      } else {
-        dot.classList.remove('active');
-      }
+      dot.classList.toggle('active', index === activeIndex);
     });
   });
 
@@ -30,27 +39,49 @@ document.addEventListener('DOMContentLoaded', () => {
   dots.forEach(dot => {
     dot.addEventListener('click', () => {
       const slideIndex = parseInt(dot.getAttribute('data-slide'), 10);
-      slider.scrollTo({
-        left: slideIndex * getSlideStep(),
-        behavior: 'smooth'
-      });
+      goTo(slideIndex);
+      restartAuto();
     });
   });
 
-  // Auto-slide every 5 seconds (optional, but good for visibility)
-  let autoSlideInterval = setInterval(() => {
-    if (window.innerWidth <= 768) {
-      const slideStep = getSlideStep();
-      const currentIndex = Math.round(slider.scrollLeft / slideStep);
+  // Arrow clicks
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      goTo(getCurrentIndex() - 1);
+      restartAuto();
+    });
+  }
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      goTo(getCurrentIndex() + 1);
+      restartAuto();
+    });
+  }
+
+  // Auto-slide every 5 seconds
+  let autoSlideInterval;
+
+  function startAuto() {
+    autoSlideInterval = setInterval(() => {
+      const currentIndex = getCurrentIndex();
       const nextIndex = (currentIndex + 1) % dots.length;
-      slider.scrollTo({
-        left: nextIndex * slideStep,
-        behavior: 'smooth'
-      });
-    }
-  }, 5000);
+      goTo(nextIndex);
+    }, 5000);
+  }
+
+  function stopAuto() {
+    clearInterval(autoSlideInterval);
+  }
+
+  function restartAuto() {
+    stopAuto();
+    startAuto();
+  }
+
+  startAuto();
 
   // Pause auto-slide on touch or hover
-  slider.addEventListener('touchstart', () => clearInterval(autoSlideInterval), {passive: true});
-  slider.addEventListener('mouseenter', () => clearInterval(autoSlideInterval));
+  slider.addEventListener('touchstart', stopAuto, {passive: true});
+  slider.addEventListener('mouseenter', stopAuto);
+  slider.addEventListener('mouseleave', startAuto);
 });
