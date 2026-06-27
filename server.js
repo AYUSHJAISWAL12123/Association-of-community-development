@@ -2,8 +2,16 @@
 const express          = require('express');
 const mongoose         = require('mongoose');
 const path             = require('path');
+const fs               = require('fs');
 const dotenv           = require('dotenv');
 dotenv.config();  // ← MUST run before any module that reads process.env
+
+// ─── Ensure uploads directory exists (Multer needs it) ───────
+const uploadsDir = path.join(__dirname, 'public', 'uploads');
+if (!fs.existsSync(uploadsDir)) {
+  fs.mkdirSync(uploadsDir, { recursive: true });
+  console.log('📁 Created public/uploads/ directory');
+}
 
 const helmet           = require('helmet');
 const session          = require('express-session');

@@ -1,5 +1,5 @@
 /**
-
+ * controllers/donationController.js
  *
  * Handles: donation page, order creation, payment verification,
  *          webhook, receipt, donation history, email confirmation.
@@ -7,8 +7,13 @@
 
 const Razorpay    = require('razorpay');
 const crypto      = require('crypto');
-const nodemailer  = require('nodemailer');
 const Donation    = require('../models/Donation');
+const {
+  isEmailConfigured,
+  getAdminEmail,
+  getSiteUrl,
+  sendMail
+} = require('../utils/mailer');
 
 // ── Razorpay instance ──────────────────────────────────────
 let razorpay;
@@ -26,15 +31,6 @@ if (
     console.warn("⚠️  Razorpay keys not added yet — donations will not work.");
 }
 
-// ── Nodemailer transporter ─────────────────────────────────
-const transporter = nodemailer.createTransport({
-  service: 'gmail',
-  auth: {
-    user: process.env.EMAIL_USER,
-    pass: process.env.EMAIL_PASS
-  }
-});
-
 /* ─────────────────────────────────────────────────────────
    GET /donate
    Renders the donation page
@@ -43,8 +39,8 @@ exports.getDonationPage = (req, res) => {
   res.render('donation/donate', {
     title:          'Donate | ACD NGO',
     razorpayKeyId:  process.env.RAZORPAY_KEY_ID,
-    orgName:        'ACD NGO',
-    orgLogo:        '/images/logo.png'   // update to your logo path
+    orgName:        'ACD - Association of Community Development',
+    orgLogo:        '/images/gallery-01.png'
   });
 };
 
@@ -160,12 +156,10 @@ exports.verifyPayment = async (req, res) => {
     donation.paymentMethod     = paymentMethod;
     await donation.save();  // triggers pre('save') → generates receiptNumber
 
-    // ── Send confirmation email ───────────────────────────
-    try {
-      await sendConfirmationEmail(donation);
-    } catch (mailErr) {
-      console.warn('Email send failed (non-critical):', mailErr.message);
-    }
+    // ── Send emails (non-blocking) ───────────────────────
+    sendDonationEmails(donation).catch(err => {
+      console.warn('Donation email error (non-critical):', err.message);
+    });
 
     res.redirect(`/donate/success?id=${donation._id}`);
 
@@ -289,32 +283,149 @@ exports.getDonationHistory = async (req, res) => {
 };
 
 /* ─────────────────────────────────────────────────────────
-   Internal: send confirmation email
+   Internal: Email styles (shared)
+───────────────────────────────────────────────────────── */
+const emailStyles = `
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #FFFDF7; margin: 0; padding: 0; }
+  .container { max-width: 600px; margin: 40px auto; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 24px rgba(0,0,0,0.08); }
+  .header { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); padding: 40px; text-align: center; }
+  .header h1 { color: #E8A523; font-size: 24px; margin: 0; }
+  .header p  { color: rgba(255,255,255,0.7); margin: 8px 0 0; font-size: 14px; }
+  .body { padding: 36px 40px; }
+  .body h2 { color: #1a1a2e; font-size: 20px; margin-top: 0; }
+  .body p  { color: #555; line-height: 1.7; font-size: 14px; }
+  .details { background: #FDF6E8; border-radius: 12px; padding: 20px 24px; margin: 24px 0; }
+  .details table { width: 100%; border-collapse: collapse; }
+  .details td { padding: 10px 0; font-size: 14px; color: #444; vertical-align: top; }
+  .details td:first-child { font-weight: 600; color: #1a1a2e; width: 140px; }
+  .amount-box { text-align: center; background: linear-gradient(135deg, #FFF9EE, #FDF6E8); border-radius: 12px; padding: 20px; margin: 20px 0; }
+  .amount-num { font-size: 2rem; font-weight: 800; color: #E8A523; }
+  .amount-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: #8B6914; }
+  .hinglish { background: #FFF9EE; border-left: 4px solid #E8A523; padding: 16px 20px; border-radius: 0 12px 12px 0; margin: 20px 0; font-style: italic; color: #8B6914; font-size: 14px; }
+  .footer { background: #0f0f1e; padding: 24px 40px; text-align: center; }
+  .footer p { color: #888; font-size: 12px; margin: 4px 0; }
+`;
+
+/* ─────────────────────────────────────────────────────────
+   Internal: send donation confirmation email to donor
 ───────────────────────────────────────────────────────── */
 async function sendConfirmationEmail(donation) {
-  const html = `
-  <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;background:#f9fafb;padding:24px;border-radius:12px;">
-    <div style="text-align:center;margin-bottom:24px;">
-      <h1 style="color:#4f46e5;margin:0;">Thank You for Your Donation! 💚</h1>
-    </div>
-    <div style="background:#fff;padding:20px;border-radius:8px;border:1px solid #e5e7eb;">
-      <p style="font-size:16px;color:#374151;">Dear <strong>${donation.donorName}</strong>,</p>
-      <p style="color:#6b7280;">Your generous donation has been received. Here are the details:</p>
-      <table style="width:100%;border-collapse:collapse;margin:16px 0;">
-        <tr style="background:#f3f4f6;"><td style="padding:10px;font-weight:bold;color:#374151;">Receipt No.</td><td style="padding:10px;color:#4f46e5;">${donation.receiptNumber}</td></tr>
-        <tr><td style="padding:10px;font-weight:bold;color:#374151;">Amount</td><td style="padding:10px;">₹${donation.amount.toLocaleString('en-IN')}</td></tr>
-        <tr style="background:#f3f4f6;"><td style="padding:10px;font-weight:bold;color:#374151;">Payment ID</td><td style="padding:10px;font-size:13px;color:#6b7280;">${donation.razorpayPaymentId}</td></tr>
-        <tr><td style="padding:10px;font-weight:bold;color:#374151;">Date</td><td style="padding:10px;">${new Date(donation.createdAt).toLocaleDateString('en-IN',{year:'numeric',month:'long',day:'numeric'})}</td></tr>
-      </table>
-      <p style="color:#6b7280;font-size:14px;">Your contribution helps us make a real difference in our community. This is your official receipt for tax purposes (Section 80G).</p>
-    </div>
-    <p style="text-align:center;color:#9ca3af;font-size:12px;margin-top:16px;">ACD NGO · Nagpur, Maharashtra · contact@acdngo.org</p>
-  </div>`;
-
-  await transporter.sendMail({
-    from:    `"ACD NGO" <${process.env.EMAIL_USER}>`,
-    to:      donation.email,
-    subject: `Donation Receipt — ₹${donation.amount} | ACD NGO`,
-    html
+  const dateStr = new Date(donation.createdAt).toLocaleDateString('en-IN', {
+    year: 'numeric', month: 'long', day: 'numeric'
   });
+
+  await sendMail({
+    to:      donation.email,
+    subject: `🎉 Donation Receipt — ₹${donation.amount.toLocaleString('en-IN')} | ACD NGO`,
+    html: `
+      <!DOCTYPE html><html><head><style>${emailStyles}</style></head><body>
+        <div class="container">
+          <div class="header">
+            <h1>💛 Shukriya, ${donation.donorName}!</h1>
+            <p>Association of Community Development</p>
+          </div>
+          <div class="body">
+            <h2>Your donation has been received!</h2>
+            <p>Aapke daan se bachcho ki zindagi badlegi. Thank you for your generous contribution.</p>
+
+            <div class="amount-box">
+              <div class="amount-label">Donation Amount</div>
+              <div class="amount-num">₹${donation.amount.toLocaleString('en-IN')}</div>
+            </div>
+
+            <div class="details">
+              <table>
+                <tr><td>Receipt No.</td><td>${donation.receiptNumber || 'Pending'}</td></tr>
+                <tr><td>Payment ID</td><td style="font-size:12px;color:#999;">${donation.razorpayPaymentId}</td></tr>
+                <tr><td>Method</td><td style="text-transform:capitalize;">${donation.paymentMethod || 'Online'}</td></tr>
+                <tr><td>Date</td><td>${dateStr}</td></tr>
+              </table>
+            </div>
+
+            <div class="hinglish">
+              "Aapki chhoti si madad, bada sa asar kar sakti hai. Har bachche ka sapna poora karne mein aapka yogdaan anmol hai." 🙏
+            </div>
+
+            <p>Your contribution helps us educate children, provide nutrition, and protect them from exploitation. This receipt is valid for tax benefits under <strong>Section 80G</strong> of the Income Tax Act.</p>
+
+            <p>With gratitude,<br><strong>The ACD Team</strong></p>
+          </div>
+          <div class="footer">
+            <p>© 2026 Association of Community Development</p>
+            <p>📞 +91 70076 81030 · ✉ acdindiafoundation@gmail.com</p>
+          </div>
+        </div>
+      </body></html>`
+  });
+  console.log(`📧 Donation receipt sent to: ${donation.email}`);
+}
+
+/* ─────────────────────────────────────────────────────────
+   Internal: send admin notification about new donation
+───────────────────────────────────────────────────────── */
+async function sendAdminDonationNotification(donation) {
+  const adminTo = getAdminEmail();
+  const dateStr = new Date(donation.createdAt).toLocaleDateString('en-IN', {
+    year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit'
+  });
+
+  await sendMail({
+    to:      adminTo,
+    replyTo: donation.email,
+    subject: `💰 New Donation Received — ₹${donation.amount.toLocaleString('en-IN')} from ${donation.donorName}`,
+    html: `
+      <!DOCTYPE html><html><head><style>${emailStyles}</style></head><body>
+        <div class="container">
+          <div class="header">
+            <h1>💰 New Donation Received</h1>
+            <p>ACD Admin Notification</p>
+          </div>
+          <div class="body">
+            <h2>${donation.donorName} just donated ₹${donation.amount.toLocaleString('en-IN')}</h2>
+
+            <div class="details">
+              <table>
+                <tr><td>Donor Name</td><td>${donation.donorName}</td></tr>
+                <tr><td>Email</td><td><a href="mailto:${donation.email}">${donation.email}</a></td></tr>
+                <tr><td>Mobile</td><td><a href="tel:+91${donation.mobile}">+91 ${donation.mobile}</a></td></tr>
+                <tr><td>Amount</td><td><strong>₹${donation.amount.toLocaleString('en-IN')}</strong></td></tr>
+                <tr><td>Receipt No.</td><td>${donation.receiptNumber || 'Pending'}</td></tr>
+                <tr><td>Payment ID</td><td style="font-size:12px;">${donation.razorpayPaymentId}</td></tr>
+                <tr><td>Method</td><td style="text-transform:capitalize;">${donation.paymentMethod || 'Online'}</td></tr>
+                <tr><td>Date</td><td>${dateStr}</td></tr>
+                ${donation.message ? `<tr><td>Message</td><td>"${donation.message}"</td></tr>` : ''}
+              </table>
+            </div>
+
+            <p>View all donations on the <a href="${getSiteUrl()}/admin/dashboard">admin dashboard</a>.</p>
+          </div>
+          <div class="footer">
+            <p>This notification was sent to ${adminTo}</p>
+          </div>
+        </div>
+      </body></html>`
+  });
+  console.log(`📧 Admin donation alert sent to: ${adminTo}`);
+}
+
+/* ─────────────────────────────────────────────────────────
+   Internal: send both donation emails (non-blocking)
+───────────────────────────────────────────────────────── */
+async function sendDonationEmails(donation) {
+  if (!isEmailConfigured()) {
+    console.warn('⚠️  Skipping donation emails — configure EMAIL_USER and EMAIL_PASS in .env');
+    return;
+  }
+
+  const results = await Promise.allSettled([
+    sendConfirmationEmail(donation),
+    sendAdminDonationNotification(donation)
+  ]);
+
+  if (results[0].status === 'rejected') {
+    console.error('❌ Donor receipt email failed:', results[0].reason?.message || results[0].reason);
+  }
+  if (results[1].status === 'rejected') {
+    console.error('❌ Admin donation alert failed:', results[1].reason?.message || results[1].reason);
+  }
 }
