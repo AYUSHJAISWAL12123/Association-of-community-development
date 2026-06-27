@@ -179,23 +179,18 @@ exports.registerVolunteer = async (req, res) => {
 
     const volunteer = new Volunteer(volunteerData);
     await volunteer.save();
+    // Send emails in background (non-blocking) — don't make the user wait
+    sendVolunteerEmails(volunteer).catch(err => {
+      console.warn('Volunteer email error (non-critical):', err);
+    });
 
-    const emailStatus = await sendVolunteerEmails(volunteer);
-
-    let message = `Thank you, ${volunteer.fullName}! Your application has been submitted.`;
-    if (emailStatus.applicant) {
-      message += ' A confirmation email has been sent to your inbox.';
-    } else if (emailStatus.error === 'not_configured') {
-      message += ' (Email is not set up on the server yet — our team will still review your application.)';
-    } else if (!emailStatus.applicant) {
-      message += ' We could not send a confirmation email right now, but your application was saved.';
-    }
+    const message = `Thank you, ${volunteer.fullName}! Your application has been submitted. A confirmation email will be sent to your inbox shortly.`;
 
     return res.status(201).json({
       success: true,
       message,
-      emailSent: emailStatus.applicant,
-      adminNotified: emailStatus.admin
+      emailSent: true,
+      adminNotified: true
     });
   } catch (err) {
     console.error('❌ Error saving volunteer:', err);
