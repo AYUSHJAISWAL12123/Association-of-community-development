@@ -7,28 +7,79 @@
   <title><%= title %></title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/donation.css">
 </head>
 <body>
 
   <%# ── Hero Banner ── %>
   <section class="donate-hero">
-    <div class="container text-center py-5">
-      <span class="badge badge-heart mb-3"><i class="bi bi-heart-fill me-1"></i> Make a Difference</span>
-      <h1 class="donate-hero-title">Your Generosity Changes Lives</h1>
-      <p class="donate-hero-sub">Every rupee you donate helps us educate children, empower communities, and build a better tomorrow.</p>
+    <div class="container">
+      <div class="donate-hero-inner">
+        <div class="donate-hero-left">
+          <a href="/" class="donate-logo-link">
+            <img src="/images/gallery-01.png" alt="ACD Logo" class="donate-logo-img" />
+            <div class="donate-logo-text">
+              <span class="donate-logo-name">Association</span>
+              <span class="donate-logo-sub">of Community Development</span>
+            </div>
+          </a>
+          <h1 class="donate-hero-title">Aapka ek chhota sa <em>sahyog</em>, badal sakta hai<br>ek bachche ki <em>zindagi</em>.</h1>
+          <p class="donate-hero-sub">Your smallest contribution makes a big difference to children's lives. We count on the generosity of people like you to create real change for India's children.</p>
+          <div class="donate-hero-stats">
+            <div class="dh-stat">
+              <span class="dh-stat-num">500+</span>
+              <span class="dh-stat-label">Bacche school mein</span>
+            </div>
+            <div class="dh-stat">
+              <span class="dh-stat-num">20+</span>
+              <span class="dh-stat-label">Districts covered</span>
+            </div>
+            <div class="dh-stat">
+              <span class="dh-stat-num">100%</span>
+              <span class="dh-stat-label">Transparent giving</span>
+            </div>
+          </div>
+        </div>
+        <div class="donate-hero-right">
+          <div class="hero-quote-card">
+            <span class="hero-quote-icon">❝</span>
+            <p class="hero-quote-text">"Har bachche ka haq hai — padhai, sehat, aur suraksha. Aap daan karke unke sapne sach kar sakte ho."</p>
+            <span class="hero-quote-attr">— ACD Foundation</span>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
+  <%# ── Hinglish Message Strip ── %>
+  <div class="hinglish-strip">
+    <div class="container">
+      <div class="hinglish-scroll">
+        <span>📚 Padhai ka haq — Har bachche ka sapna</span>
+        <span>🍲 Bhookh mitao — Ek waqt ka khana do</span>
+        <span>🛡️ Bachpan bachao — Bal majdoori rokho</span>
+        <span>🎓 Ek pen, ek kitaab — Zindagi badal jaaye</span>
+        <span>❤️ Daan karo — Ek muskaan khilao</span>
+        <span>📚 Padhai ka haq — Har bachche ka sapna</span>
+        <span>🍲 Bhookh mitao — Ek waqt ka khana do</span>
+        <span>🛡️ Bachpan bachao — Bal majdoori rokho</span>
+        <span>🎓 Ek pen, ek kitaab — Zindagi badal jaaye</span>
+        <span>❤️ Daan karo — Ek muskaan khilao</span>
+      </div>
+    </div>
+  </div>
+
   <%# ── Main Donation Form ── %>
-  <section class="py-5">
+  <section class="donate-main-section">
     <div class="container">
       <div class="row g-4 align-items-start justify-content-center">
 
         <%# Left: donation form %>
         <div class="col-lg-7">
           <div class="donate-card">
-            <h4 class="form-section-title"><i class="bi bi-currency-rupee me-2 text-primary"></i>Choose Your Donation Amount</h4>
+            <h4 class="form-section-title"><i class="bi bi-currency-rupee me-2"></i>Apna Daan Amount Chuniye</h4>
+            <p class="form-section-sub">Choose how much you'd like to contribute</p>
 
             <%# Preset amount buttons %>
             <div class="amount-grid mb-3" id="amountGrid">
@@ -42,18 +93,23 @@
 
             <%# Custom amount %>
             <div class="mb-4">
-              <label class="form-label text-muted small">Or enter a custom amount</label>
+              <label class="form-label text-muted small">Ya apni marzi ka amount daalen</label>
               <div class="input-group">
-                <span class="input-group-text bg-primary text-white border-0 fw-bold">₹</span>
-                <input type="number" id="customAmount"  value ="500" class="form-control form-control-lg donate-input"
+                <span class="input-group-text donate-rupee-icon">₹</span>
+                <input type="number" id="customAmount" value="500" class="form-control form-control-lg donate-input"
                   placeholder="Enter amount" min="1" step="1">
               </div>
               <div id="amountError" class="invalid-feedback d-none">Please enter a valid amount (min ₹1).</div>
             </div>
 
+            <div class="donate-impact-hint">
+              <i class="bi bi-lightbulb me-2"></i>
+              <span>₹500 se ek bachche ko ek mahine ki padhai mil sakti hai</span>
+            </div>
+
             <hr class="my-4">
 
-            <h4 class="form-section-title"><i class="bi bi-person me-2 text-primary"></i>Your Details</h4>
+            <h4 class="form-section-title"><i class="bi bi-person me-2"></i>Aapki Details</h4>
 
             <div class="mb-3">
               <label for="donorName" class="form-label">Full Name <span class="text-danger">*</span></label>
@@ -74,18 +130,10 @@
             <div class="mb-4">
               <label for="donorMessage" class="form-label">Message <span class="text-muted small">(optional)</span></label>
               <textarea id="donorMessage" class="form-control donate-input" rows="2"
-                placeholder="Share why you're donating..."></textarea>
+                placeholder="Hum aapke sahyog ke liye shukriya karte hain..."></textarea>
             </div>
 
-            <%# Payment tab selection %>
-            <div class="payment-tabs mb-4">
-              <div class="nav nav-pills pay-tab-nav" id="payTabs">
-                <button class="pay-tab active" data-tab="online"><i class="bi bi-credit-card me-2"></i>Online Payment</button>
-                <button class="pay-tab" data-tab="qr"><i class="bi bi-qr-code me-2"></i>UPI / QR Code</button>
-              </div>
-            </div>
-
-            <%# Online payment panel %>
+            <%# Donate button — Online only %>
             <div id="tab-online">
               <button id="donateBtn" class="btn btn-donate w-100 btn-lg">
                 <span id="donateBtnText"><i class="bi bi-shield-lock me-2"></i>Donate Securely</span>
@@ -93,23 +141,15 @@
                   <span class="spinner-border spinner-border-sm me-2"></span>Processing…
                 </span>
               </button>
-              <p class="text-center mt-2 text-muted small">
+              <p class="text-center mt-3 text-muted small">
                 <i class="bi bi-lock-fill me-1 text-success"></i>
-                Secured by Razorpay &bull; UPI, Cards, Net Banking accepted
+                Secured by Razorpay &bull; UPI, Cards, Net Banking, Wallets accepted
               </p>
-            </div>
-
-            <%# QR code panel %>
-            <div id="tab-qr" class="d-none text-center">
-              <div class="qr-box mx-auto">
-                <img src="/images/upi-qr.png" alt="UPI QR Code" class="qr-image"
-                  onerror="this.src='https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=yourupi@bank&pn=ACDNGO&cu=INR'">
-                <%# ↓ Replace with your real UPI ID %>
-                <p class="mt-3 mb-1 fw-semibold">UPI ID: <span class="text-primary">yourupi@bank</span></p>
-                <p class="text-muted small">Scan with any UPI app — GPay, PhonePe, Paytm, BHIM</p>
-                <button class="btn btn-outline-primary btn-sm" onclick="copyUPI()">
-                  <i class="bi bi-clipboard me-1"></i>Copy UPI ID
-                </button>
+              <div class="payment-icons-row">
+                <span class="pi-badge">💳 Cards</span>
+                <span class="pi-badge">🏦 Net Banking</span>
+                <span class="pi-badge">📱 UPI</span>
+                <span class="pi-badge">👛 Wallets</span>
               </div>
             </div>
 
@@ -119,13 +159,16 @@
         <%# Right: trust panel %>
         <div class="col-lg-4">
           <div class="trust-card">
-            <h5 class="trust-title"><i class="bi bi-patch-check-fill text-primary me-2"></i>Why Donate to Us?</h5>
+            <div class="trust-logo-wrap">
+              <img src="/images/gallery-01.png" alt="ACD Logo" class="trust-logo-icon" />
+            </div>
+            <h5 class="trust-title"><i class="bi bi-patch-check-fill me-2"></i>Hum par Bharosa Karein</h5>
             <ul class="trust-list">
               <li><i class="bi bi-check-circle-fill text-success me-2"></i>80G tax exemption certificate</li>
               <li><i class="bi bi-check-circle-fill text-success me-2"></i>Instant email receipt</li>
               <li><i class="bi bi-check-circle-fill text-success me-2"></i>100% secure payments via Razorpay</li>
               <li><i class="bi bi-check-circle-fill text-success me-2"></i>Registered NGO under Section 12A</li>
-              <li><i class="bi bi-check-circle-fill text-success me-2"></i>Transparent fund utilisation</li>
+              <li><i class="bi bi-check-circle-fill text-success me-2"></i>Har paisa transparent — Poora hisaab</li>
             </ul>
             <hr>
             <p class="small text-muted"><i class="bi bi-telephone me-1"></i>+91 70076 81030</p>
@@ -133,12 +176,22 @@
           </div>
 
           <div class="cause-card mt-3">
-            <h6 class="fw-semibold mb-3">Your donation goes towards:</h6>
-            <%# ↓ Replace these percentages with your real fund allocation %>
-            <div class="cause-item"><span>Education</span><div class="cause-bar" style="--w:65%"></div><span class="cause-pct">65%</span></div>
-            <div class="cause-item"><span>Healthcare</span><div class="cause-bar" style="--w:20%"></div><span class="cause-pct">20%</span></div>
-            <div class="cause-item"><span>Livelihood</span><div class="cause-bar" style="--w:15%"></div><span class="cause-pct">15%</span></div>
+            <h6 class="fw-semibold mb-3">Aapka daan kahan jaata hai:</h6>
+            <div class="cause-item"><span>Padhai</span><div class="cause-bar" style="--w:65%"></div><span class="cause-pct">65%</span></div>
+            <div class="cause-item"><span>Sehat</span><div class="cause-bar" style="--w:20%"></div><span class="cause-pct">20%</span></div>
+            <div class="cause-item"><span>Suraksha</span><div class="cause-bar" style="--w:15%"></div><span class="cause-pct">15%</span></div>
           </div>
+
+          <div class="hinglish-motivation-card mt-3">
+            <h6>💛 Kuch Baatein Jo Dil Chhu Jaaye</h6>
+            <ul>
+              <li>"Ek bacche ki zindagi badalne ka mauka mat chhodiye"</li>
+              <li>"Aapke ₹100 se ek din ka khana mil sakta hai"</li>
+              <li>"Padhai se hi aayega badlaav — education is the key"</li>
+              <li>"Chhoti si madad, bada sa asar"</li>
+            </ul>
+          </div>
+
         </div>
 
       </div><%# end row %>
@@ -165,7 +218,6 @@
       const params = new URLSearchParams(window.location.search);
       const amt    = parseInt(params.get('amount'));
       if (amt && amt > 0) {
-        // Always sync the input value with the URL param
         document.getElementById('customAmount').value = amt;
         document.querySelectorAll('.amount-btn').forEach(function (b) {
           b.classList.remove('active');

@@ -1,52 +1,205 @@
+/* ── Google Fonts ─────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap');
 
+* { box-sizing: border-box; margin: 0; }
+body {
+  font-family: 'DM Sans', 'Segoe UI', sans-serif;
+  background: #FFFDF7;
+  color: #1e293b;
+}
 
-/* ── Google Font ──────────────────────────── */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-
-* { box-sizing: border-box; }
-body { font-family: 'Inter', 'Segoe UI', sans-serif; background: #f8fafc; color: #1e293b; }
-
-/* ── Hero ─────────────────────────────────── */
+/* ═══════════════════════════════════════════
+   HERO
+   ═══════════════════════════════════════════ */
 .donate-hero {
-  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #2563eb 100%);
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
   color: #fff;
-  padding: 60px 0 40px;
+  padding: 48px 0 56px;
   position: relative;
   overflow: hidden;
 }
 .donate-hero::before {
   content: '';
   position: absolute; inset: 0;
-  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
+  background: radial-gradient(circle at 80% 20%, rgba(232,165,35,0.15) 0%, transparent 50%),
+              radial-gradient(circle at 20% 80%, rgba(43,143,191,0.1) 0%, transparent 50%);
 }
 .donate-hero > * { position: relative; }
-.donate-hero-title { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800; margin-bottom: 12px; }
-.donate-hero-sub   { font-size: 1.05rem; opacity: .85; max-width: 540px; margin: 0 auto; }
-.badge-heart {
-  background: rgba(255,255,255,.18);
-  color: #fff;
-  border-radius: 30px;
-  padding: 6px 16px;
-  font-size: 13px;
-  font-weight: 600;
-  border: 1px solid rgba(255,255,255,.3);
+
+.donate-hero-inner {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 40px;
+  align-items: center;
 }
 
-/* ── Impact Bar ───────────────────────────── */
-.impact-bar { background: #1e1b4b; }
-.impact-stat { display: flex; flex-direction: column; gap: 2px; padding: 8px; }
-.impact-num   { font-size: 1.4rem; font-weight: 800; color: #a5b4fc; }
-.impact-label { font-size: 11px; color: #818cf8; text-transform: uppercase; letter-spacing: .06em; }
+/* Logo */
+.donate-logo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  margin-bottom: 28px;
+}
+.donate-logo-img {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.1);
+  padding: 4px;
+}
+.donate-logo-text {
+  display: flex;
+  flex-direction: column;
+}
+.donate-logo-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.1;
+}
+.donate-logo-sub {
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.6);
+  letter-spacing: 0.5px;
+}
+
+/* Hero Title */
+.donate-hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1.35;
+  margin-bottom: 16px;
+}
+.donate-hero-title em {
+  font-style: normal;
+  color: #E8A523;
+  text-decoration: underline;
+  text-decoration-color: rgba(232,165,35,0.4);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 2px;
+}
+.donate-hero-sub {
+  font-size: 0.95rem;
+  opacity: 0.75;
+  line-height: 1.7;
+  max-width: 520px;
+  margin-bottom: 28px;
+}
+
+/* Hero Stats */
+.donate-hero-stats {
+  display: flex;
+  gap: 28px;
+}
+.dh-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.dh-stat-num {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #E8A523;
+}
+.dh-stat-label {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.55);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Hero Quote Card */
+.hero-quote-card {
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 20px;
+  padding: 32px 28px;
+  position: relative;
+}
+.hero-quote-icon {
+  font-size: 2.5rem;
+  color: #E8A523;
+  line-height: 1;
+  display: block;
+  margin-bottom: 12px;
+}
+.hero-quote-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.6;
+  color: rgba(255,255,255,0.9);
+  font-style: italic;
+  margin-bottom: 12px;
+}
+.hero-quote-attr {
+  font-size: 0.8rem;
+  color: #E8A523;
+  font-weight: 600;
+}
+
+/* ═══════════════════════════════════════════
+   HINGLISH SCROLL STRIP
+   ═══════════════════════════════════════════ */
+.hinglish-strip {
+  background: #E8A523;
+  overflow: hidden;
+  padding: 12px 0;
+}
+.hinglish-scroll {
+  display: flex;
+  gap: 48px;
+  animation: hinglishScroll 25s linear infinite;
+  width: max-content;
+  white-space: nowrap;
+}
+.hinglish-scroll span {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #1a1a2e;
+  letter-spacing: 0.3px;
+}
+@keyframes hinglishScroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ═══════════════════════════════════════════
+   MAIN SECTION
+   ═══════════════════════════════════════════ */
+.donate-main-section {
+  padding: 48px 0 64px;
+}
 
 /* ── Donation Card ────────────────────────── */
 .donate-card {
   background: #fff;
-  border-radius: 16px;
-  padding: 32px;
-  box-shadow: 0 4px 24px rgba(79, 70, 229, .08);
-  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 36px;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.06);
+  border: 1px solid #f0ebe3;
 }
-.form-section-title { font-size: 1rem; font-weight: 700; color: #1e293b; margin-bottom: 16px; }
+.form-section-title {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin-bottom: 4px;
+}
+.form-section-title i {
+  color: #E8A523;
+}
+.form-section-sub {
+  font-size: 0.82rem;
+  color: #999;
+  margin-bottom: 16px;
+}
 
 /* ── Amount Preset Grid ───────────────────── */
 .amount-grid {
@@ -55,108 +208,151 @@ body { font-family: 'Inter', 'Segoe UI', sans-serif; background: #f8fafc; color:
   gap: 10px;
 }
 .amount-btn {
-  padding: 12px 8px;
-  border: 2px solid #e2e8f0;
-  border-radius: 10px;
+  padding: 14px 8px;
+  border: 2px solid #f0ebe3;
+  border-radius: 12px;
   background: #fff;
   font-size: 15px;
   font-weight: 700;
   color: #475569;
   cursor: pointer;
-  transition: all .2s ease;
+  transition: all .25s ease;
 }
-.amount-btn:hover { border-color: #4f46e5; color: #4f46e5; background: #eef2ff; }
+.amount-btn:hover {
+  border-color: #E8A523;
+  color: #E8A523;
+  background: #FFFDF7;
+}
 .amount-btn.active {
-  border-color: #4f46e5;
-  background: #4f46e5;
+  border-color: #E8A523;
+  background: linear-gradient(135deg, #E8A523, #D4880F);
   color: #fff;
-  box-shadow: 0 4px 12px rgba(79,70,229,.35);
+  box-shadow: 0 4px 16px rgba(232,165,35,0.35);
 }
 
 /* ── Form Inputs ──────────────────────────── */
 .donate-input {
-  border-radius: 8px !important;
-  border: 1.5px solid #e2e8f0 !important;
+  border-radius: 10px !important;
+  border: 1.5px solid #f0ebe3 !important;
   font-size: 15px !important;
-  padding: 10px 14px !important;
+  padding: 11px 14px !important;
   transition: border-color .2s, box-shadow .2s !important;
+  background: #FFFDF7 !important;
 }
 .donate-input:focus {
-  border-color: #4f46e5 !important;
-  box-shadow: 0 0 0 3px rgba(79,70,229,.12) !important;
+  border-color: #E8A523 !important;
+  box-shadow: 0 0 0 3px rgba(232,165,35,0.1) !important;
   outline: none !important;
+  background: #fff !important;
+}
+.donate-rupee-icon {
+  background: linear-gradient(135deg, #E8A523, #D4880F) !important;
+  color: #fff !important;
+  border: none !important;
+  font-weight: 700 !important;
+  border-radius: 10px 0 0 10px !important;
 }
 
-/* ── Payment Tabs ─────────────────────────── */
-.pay-tab-nav  { gap: 8px; }
-.pay-tab {
-  padding: 9px 18px;
-  border-radius: 8px;
-  border: 1.5px solid #e2e8f0;
-  background: #fff;
-  font-size: 14px;
-  font-weight: 600;
-  color: #64748b;
-  cursor: pointer;
-  transition: all .2s;
+/* ── Impact hint ──────────────────────────── */
+.donate-impact-hint {
+  background: linear-gradient(135deg, #FFF9EE, #FDF6E8);
+  border: 1px solid rgba(232,165,35,0.15);
+  border-radius: 12px;
+  padding: 14px 18px;
+  font-size: 0.85rem;
+  color: #8B6914;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
 }
-.pay-tab.active {
-  background: #4f46e5;
-  border-color: #4f46e5;
-  color: #fff;
-  box-shadow: 0 4px 12px rgba(79,70,229,.3);
+.donate-impact-hint i {
+  color: #E8A523;
+  font-size: 1.1rem;
 }
 
 /* ── Donate Button ────────────────────────── */
 .btn-donate {
-  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  background: linear-gradient(135deg, #E8A523, #D4880F);
   border: none;
   color: #fff;
   font-size: 17px;
   font-weight: 700;
-  border-radius: 12px;
-  padding: 14px;
-  letter-spacing: .01em;
-  transition: transform .15s, box-shadow .15s;
-  box-shadow: 0 4px 16px rgba(79,70,229,.4);
+  border-radius: 14px;
+  padding: 16px;
+  letter-spacing: .02em;
+  transition: transform .2s, box-shadow .2s;
+  box-shadow: 0 6px 24px rgba(232,165,35,0.35);
 }
 .btn-donate:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(79,70,229,.45);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 36px rgba(232,165,35,0.45);
   color: #fff;
 }
 .btn-donate:active { transform: translateY(0); }
 
-/* ── QR Box ───────────────────────────────── */
-.qr-box {
-  background: #f8fafc;
-  border-radius: 16px;
-  padding: 24px;
-  display: inline-block;
-  border: 2px dashed #c7d2fe;
-  max-width: 280px;
+/* ── Payment Icons ────────────────────────── */
+.payment-icons-row {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
 }
-.qr-image { width: 180px; height: 180px; border-radius: 8px; }
+.pi-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: #FDF6E8;
+  color: #8B6914;
+  padding: 5px 12px;
+  border-radius: 20px;
+  border: 1px solid rgba(232,165,35,0.15);
+}
 
+/* ═══════════════════════════════════════════
+   RIGHT PANEL
+   ═══════════════════════════════════════════ */
 /* ── Trust Card ───────────────────────────── */
 .trust-card {
   background: #fff;
-  border-radius: 16px;
-  padding: 24px;
-  box-shadow: 0 4px 24px rgba(79,70,229,.07);
-  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.06);
+  border: 1px solid #f0ebe3;
+  text-align: center;
 }
-.trust-title { font-size: 15px; font-weight: 700; color: #1e293b; margin-bottom: 16px; }
-.trust-list  { list-style: none; padding: 0; margin: 0; }
-.trust-list li { padding: 6px 0; font-size: 14px; color: #374151; }
+.trust-logo-wrap {
+  margin-bottom: 16px;
+}
+.trust-logo-icon {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  border-radius: 14px;
+  background: #FDF6E8;
+  padding: 8px;
+  box-shadow: 0 4px 16px rgba(232,165,35,0.12);
+}
+.trust-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin-bottom: 16px;
+}
+.trust-title i { color: #E8A523; }
+.trust-list { list-style: none; padding: 0; margin: 0; text-align: left; }
+.trust-list li {
+  padding: 7px 0;
+  font-size: 0.88rem;
+  color: #374151;
+}
 
 /* ── Cause bars ───────────────────────────── */
 .cause-card {
   background: #fff;
-  border-radius: 16px;
-  padding: 20px 24px;
-  box-shadow: 0 4px 24px rgba(79,70,229,.07);
-  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 22px 24px;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.06);
+  border: 1px solid #f0ebe3;
 }
 .cause-item {
   display: flex;
@@ -170,7 +366,7 @@ body { font-family: 'Inter', 'Segoe UI', sans-serif; background: #f8fafc; color:
 .cause-bar {
   flex: 1;
   height: 8px;
-  background: #e2e8f0;
+  background: #f0ebe3;
   border-radius: 99px;
   overflow: hidden;
   position: relative;
@@ -179,13 +375,50 @@ body { font-family: 'Inter', 'Segoe UI', sans-serif; background: #f8fafc; color:
   content: '';
   position: absolute; inset: 0;
   width: var(--w, 50%);
-  background: linear-gradient(90deg, #4f46e5, #7c3aed);
+  background: linear-gradient(90deg, #E8A523, #D4880F);
   border-radius: 99px;
 }
-.cause-pct { font-weight: 700; color: #4f46e5; width: 32px; text-align: right; }
+.cause-pct { font-weight: 700; color: #E8A523; width: 32px; text-align: right; }
 
-/* ── Receipt page ─────────────────────────── */
-.receipt-page { background: #f1f5f9; }
+/* ── Hinglish Motivation Card ─────────────── */
+.hinglish-motivation-card {
+  background: linear-gradient(135deg, #FDF6E8, #FFFBF2);
+  border-radius: 20px;
+  padding: 22px 24px;
+  border: 1px solid rgba(232,165,35,0.15);
+}
+.hinglish-motivation-card h6 {
+  font-weight: 700;
+  color: #1a1a2e;
+  margin-bottom: 14px;
+  font-size: 0.95rem;
+}
+.hinglish-motivation-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.hinglish-motivation-card li {
+  font-size: 0.82rem;
+  color: #8B6914;
+  padding: 6px 0;
+  padding-left: 16px;
+  position: relative;
+  line-height: 1.5;
+  font-style: italic;
+}
+.hinglish-motivation-card li::before {
+  content: '✦';
+  position: absolute;
+  left: 0;
+  color: #E8A523;
+  font-style: normal;
+}
+
+/* ═══════════════════════════════════════════
+   RECEIPT PAGE (kept from original)
+   ═══════════════════════════════════════════ */
+.receipt-page { background: #FFFDF7; }
 
 .success-circle {
   width: 80px; height: 80px;
@@ -214,33 +447,48 @@ body { font-family: 'Inter', 'Segoe UI', sans-serif; background: #f8fafc; color:
 
 .receipt-card {
   background: #fff;
-  border-radius: 16px;
+  border-radius: 20px;
   padding: 28px;
-  box-shadow: 0 4px 32px rgba(0,0,0,.1);
-  border: 1px solid #e2e8f0;
+  box-shadow: 0 8px 40px rgba(0,0,0,.08);
+  border: 1px solid #f0ebe3;
 }
 .receipt-header { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
 .receipt-logo { width: 44px; height: 44px; object-fit: contain; }
 .receipt-amount-box {
   text-align: center;
-  background: linear-gradient(135deg, #eef2ff, #f0fdf4);
+  background: linear-gradient(135deg, #FFF9EE, #FDF6E8);
   border-radius: 12px;
   padding: 16px;
   margin: 16px 0;
 }
-.receipt-amount-label { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: #64748b; }
-.receipt-amount { display: block; font-size: 2.2rem; font-weight: 800; color: #4f46e5; }
+.receipt-amount-label { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: #8B6914; }
+.receipt-amount { display: block; font-size: 2.2rem; font-weight: 800; color: #E8A523; }
 .receipt-table { width: 100%; border-collapse: collapse; }
-.receipt-table tr { border-bottom: 1px solid #f1f5f9; }
+.receipt-table tr { border-bottom: 1px solid #f0ebe3; }
 .receipt-key { padding: 10px 0; font-size: 13px; color: #64748b; font-weight: 500; width: 40%; }
 .receipt-val { padding: 10px 0; font-size: 13px; color: #1e293b; }
-.receipt-message { background: #f8fafc; border-radius: 8px; padding: 12px; }
-.receipt-footer { border-top: 1px dashed #e2e8f0; padding-top: 16px; }
+.receipt-message { background: #FDF6E8; border-radius: 8px; padding: 12px; }
+.receipt-footer { border-top: 1px dashed #f0ebe3; padding-top: 16px; }
 
-/* ── Responsive ───────────────────────────── */
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════ */
+@media (max-width: 992px) {
+  .donate-hero-inner {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .donate-hero-right {
+    display: none;
+  }
+}
+
 @media (max-width: 576px) {
-  .donate-card { padding: 20px 16px; }
+  .donate-hero { padding: 32px 0 36px; }
+  .donate-hero-title { font-size: 1.4rem; }
+  .donate-hero-stats { gap: 16px; flex-wrap: wrap; }
+  .dh-stat-num { font-size: 1.2rem; }
+  .donate-card { padding: 24px 18px; }
   .amount-grid { grid-template-columns: repeat(2, 1fr); }
-  .donate-hero { padding: 40px 0 24px; }
-  .impact-num  { font-size: 1.1rem; }
+  .donate-main-section { padding: 32px 0 48px; }
 }

@@ -26,26 +26,7 @@ customAmount.addEventListener("input", function () {
   }
 });
 
-// ===== Payment Tab Switching =====
-document.querySelectorAll(".pay-tab").forEach(function (tab) {
-  tab.addEventListener("click", function () {
-    document.querySelectorAll(".pay-tab").forEach(function (t) { t.classList.remove("active"); });
-    tab.classList.add("active");
 
-    var target = tab.dataset.tab;
-    document.getElementById("tab-online").classList.toggle("d-none", target !== "online");
-    document.getElementById("tab-qr").classList.toggle("d-none",     target !== "qr");
-  });
-});
-
-// ===== Copy UPI ID =====
-function copyUPI() {
-  var upiEl = document.querySelector(".qr-box .text-primary");
-  if (!upiEl) return;
-  navigator.clipboard.writeText(upiEl.textContent.trim()).then(function () {
-    alert("UPI ID copied!");
-  });
-}
 
 // ===== Helper: show inline validation error =====
 function showFieldError(fieldId, msg) {
@@ -174,7 +155,7 @@ if (donateBtn) {
           contact: "+91" + data.mobile
         },
         theme: {
-          color: "#4f46e5"
+          color: "#E8A523"
         },
 
         // ── Step 3: On Payment Success ────────────────────────
