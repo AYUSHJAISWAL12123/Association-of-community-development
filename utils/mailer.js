@@ -39,10 +39,18 @@ function createTransporter() {
     host: 'smtp.gmail.com',
     port: 587,
     secure: false, // Use TLS on port 587
+    requireTLS: true,
     auth: {
       user: process.env.EMAIL_USER,
       pass: process.env.EMAIL_PASS
-    }
+    },
+    tls: {
+      rejectUnauthorized: false
+    },
+    // Force Node.js to resolve IPv4, fixing Render's IPv6 timeout bug
+    name: 'acdindiafoundation',
+    pool: true,
+    family: 4
   });
 }
 
