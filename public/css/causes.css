@@ -213,6 +213,7 @@
 .cause-accent.coral  { background: linear-gradient(90deg, #C94F3A, #E8892A); }
 .cause-accent.teal   { background: linear-gradient(90deg, #2B8FBF, #3BAD8A); }
 .cause-accent.purple { background: linear-gradient(90deg, #7B4CA0, #C94F3A); }
+.cause-accent.orange { background: linear-gradient(90deg, #E8892A, #F5A623); }
 
 /* TEXT SIDE */
 .cause-text {
@@ -246,6 +247,11 @@
   background: rgba(123,76,160,0.08);
   color: #7B4CA0;
   border: 1px solid rgba(123,76,160,0.15);
+}
+.cause-tag.tag-orange {
+  background: rgba(232,137,42,0.08);
+  color: #E8892A;
+  border: 1px solid rgba(232,137,42,0.15);
 }
 
 .cause-text h2 {
@@ -327,6 +333,7 @@
 .cause-progress-fill.coral  { background: linear-gradient(90deg, #C94F3A, #E8892A); }
 .cause-progress-fill.teal   { background: linear-gradient(90deg, #2B8FBF, #3BAD8A); }
 .cause-progress-fill.purple { background: linear-gradient(90deg, #7B4CA0, #C94F3A); }
+.cause-progress-fill.orange { background: linear-gradient(90deg, #E8892A, #F5A623); }
 
 .cause-progress-meta {
   display: flex;
@@ -374,6 +381,33 @@
   box-shadow: 0 8px 25px rgba(123,76,160,0.3);
 }
 .cause-cta.purple:hover { box-shadow: 0 14px 35px rgba(123,76,160,0.4); }
+
+.cause-cta.orange {
+  background: linear-gradient(135deg, #E8892A, #F5A623);
+  box-shadow: 0 8px 25px rgba(232,137,42,0.3);
+}
+.cause-cta.orange:hover { box-shadow: 0 14px 35px rgba(232,137,42,0.4); }
+
+/* Subsection callout (e.g. Swiggy meals within a cause) */
+.cause-subsection {
+  background: linear-gradient(135deg, rgba(232,137,42,0.06), rgba(245,166,35,0.06));
+  border-left: 4px solid #E8892A;
+  border-radius: 0 16px 16px 0;
+  padding: 24px 28px;
+  margin: 28px 0;
+}
+.cause-subsection h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin: 0 0 10px;
+}
+.cause-subsection p {
+  font-size: 16px;
+  line-height: 1.75;
+  color: #555;
+  margin: 0;
+}
 
 /* ========================= */
 /* JOIN CTA BANNER           */
